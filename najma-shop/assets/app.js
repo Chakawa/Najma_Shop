@@ -1,3 +1,7 @@
+if (/(?:^|[&#/])recovery_token=/.test(window.location.hash)) {
+  window.location.replace(`/admin/${window.location.hash}`);
+}
+
 let WA = '';
 let FREE_DELIVERY_THRESHOLD = 0;
 let deliveryZones = [];

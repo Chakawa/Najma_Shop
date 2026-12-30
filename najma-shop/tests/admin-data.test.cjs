@@ -35,7 +35,7 @@ function jsonResponse(value, status = 200) {
   };
 }
 
-function mockGitHub(t) {
+function mockGitHub(t, mockOptions = {}) {
   const originalFetch = global.fetch;
   const originalEnvironment = {
     ADMIN_EMAILS: process.env.ADMIN_EMAILS,
@@ -50,14 +50,15 @@ function mockGitHub(t) {
   const requests = [];
   global.fetch = async (url, options = {}) => {
     const parsedUrl = new URL(url);
-    requests.push({ path: parsedUrl.pathname, method: options.method || 'GET' });
-    if (parsedUrl.pathname.endsWith('/contents/data/products.json')) {
+    requests.push({ path: parsedUrl.pathname, method: options.method || 'GET', body: options.body });
+    if (parsedUrl.pathname.endsWith('/contents/najma-shop/data/products.json')) {
       return jsonResponse({
         encoding: 'base64',
-        content: Buffer.from(JSON.stringify(products)).toString('base64'),
+        content: Buffer.from(JSON.stringify(mockOptions.catalogue || products)).toString('base64'),
       });
     }
-    if (parsedUrl.pathname.endsWith('/contents/data/settings.json')) {
+    if (parsedUrl.pathname.endsWith('/contents/najma-shop/data/settings.json')) {
+      if (mockOptions.settingsStatus) return jsonResponse({}, mockOptions.settingsStatus);
       return jsonResponse({
         encoding: 'base64',
         content: Buffer.from(JSON.stringify(settings)).toString('base64'),
@@ -102,10 +103,34 @@ test('loads GitHub catalogue and settings only for an allowlisted email', async 
   assert.equal(payload.products[0].category, 'Hijabs');
   assert.equal(payload.settings.deliveryZones[0].id, 'cocody');
   assert.equal(requests.length, 2);
+  assert.ok(requests.some((request) => request.path.endsWith('/contents/najma-shop/data/products.json')));
 
   const denied = await handler({ httpMethod: 'GET' }, { clientContext: { user: { email: 'other@example.com' } } });
   assert.equal(denied.statusCode, 403);
   assert.equal(requests.length, 2);
+});
+
+test('loads legacy products with unique IDs and flags missing settings for migration', async (t) => {
+  const legacyCatalogue = {
+    products: [
+      { name: 'Hijab Rouge', category: 'Hijabs', price: 8000, image: '/assets/img/products/hijab_rouge.jpg', available: true },
+      { id: 'hijab-rouge', name: 'Hijab Rouge', category: 'Hijabs', price: 8000, image: '/assets/img/products/hijab_rouge.jpg', available: true },
+      { name: 'Hijab Rouge', category: 'Hijabs', price: 8000, image: '/assets/img/products/hijab_rouge.jpg', available: true },
+    ],
+  };
+  mockGitHub(t, { catalogue: legacyCatalogue, settingsStatus: 404 });
+  const result = await handler({ httpMethod: 'GET' }, adminContext);
+  const payload = JSON.parse(result.body);
+  assert.equal(result.statusCode, 200);
+  assert.deepEqual(payload.products.map((product) => product.id), [
+    'hijab-rouge-2',
+    'hijab-rouge',
+    'hijab-rouge-3',
+  ]);
+  assert.equal(payload.settings.whatsappNumber, '2250759387700');
+  assert.equal(payload.settings.deliveryZones.length, 9);
+  assert.equal(payload.migrationWarnings.length, 2);
+  assert.match(payload.migrationWarnings[0], /settings\.json/);
 });
 
 test('publishes the product and settings in one GitHub branch update', async (t) => {
@@ -119,6 +144,11 @@ test('publishes the product and settings in one GitHub branch update', async (t)
   assert.equal(payload.commit, 'new-commit');
   assert.equal(requests.filter((request) => request.path.endsWith('/git/blobs')).length, 2);
   assert.ok(requests.some((request) => request.path.endsWith('/git/refs/heads/main') && request.method === 'PATCH'));
+  const tree = JSON.parse(requests.find((request) => request.path.endsWith('/git/trees')).body);
+  assert.deepEqual(tree.tree.map((entry) => entry.path), [
+    'najma-shop/data/products.json',
+    'najma-shop/data/settings.json',
+  ]);
 });
 
 test('stores an uploaded product image in the same commit', async (t) => {
@@ -138,4 +168,6 @@ test('stores an uploaded product image in the same commit', async (t) => {
   assert.match(payload.imagePath, /^\/assets\/img\/products\/hijab-test-/);
   assert.equal(payload.products[0].image, payload.imagePath);
   assert.equal(requests.filter((request) => request.path.endsWith('/git/blobs')).length, 3);
+  const tree = JSON.parse(requests.find((request) => request.path.endsWith('/git/trees')).body);
+  assert.ok(tree.tree.some((entry) => entry.path.startsWith('najma-shop/assets/img/products/hijab-test-')));
 });

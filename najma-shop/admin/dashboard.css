@@ -79,6 +79,8 @@ a { color: inherit; text-decoration: none; }
 .dashboard-welcome p:not(.eyebrow) { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
 .account-tools { display: flex; align-items: center; gap: 12px; }
 .account-email { max-width: 260px; overflow: hidden; color: var(--muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.migration-notice { margin: -8px 0 22px; padding: 15px 18px; border: 1px solid #e8c98f; border-radius: 13px; background: #fff9eb; color: #604b2c; font-size: 12px; line-height: 1.6; }
+.migration-notice ul { display: grid; gap: 4px; margin: 7px 0 0; padding-left: 19px; }
 .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 0 0 24px; }
 .stat-card { display: grid; gap: 7px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); box-shadow: 0 6px 17px rgba(58,31,39,.035); }
 .stat-card > span { color: var(--muted); font-size: 12px; font-weight: 600; }

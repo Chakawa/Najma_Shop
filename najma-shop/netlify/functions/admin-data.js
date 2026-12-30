@@ -1,7 +1,23 @@
 const crypto = require('crypto');
 
 const PRODUCT_CATEGORIES = ['Hijabs', 'Voiles', 'Sandales', 'Soins visage'];
+const SITE_DIRECTORY = 'najma-shop';
 const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
+const DEFAULT_SETTINGS = {
+  whatsappNumber: '2250759387700',
+  freeDeliveryThreshold: 25000,
+  deliveryZones: [
+    { id: 'cocody', name: 'Abidjan - Cocody', price: 1000, delay: 'Le jour meme', freeEligible: true },
+    { id: 'plateau', name: 'Abidjan - Plateau', price: 1000, delay: 'Le jour meme', freeEligible: true },
+    { id: 'marcory', name: 'Abidjan - Marcory / Treichville / Koumassi', price: 1000, delay: 'Le jour meme', freeEligible: true },
+    { id: 'yopougon', name: 'Abidjan - Yopougon', price: 1500, delay: 'Le jour meme', freeEligible: true },
+    { id: 'abobo', name: 'Abidjan - Abobo / Adjamé', price: 1500, delay: 'Le jour meme', freeEligible: true },
+    { id: 'port-bouet', name: 'Abidjan - Port-Bouët', price: 1500, delay: '24 h', freeEligible: true },
+    { id: 'bingerville', name: 'Bingerville / Anyama', price: 2000, delay: '24 h', freeEligible: true },
+    { id: 'interior', name: 'Intérieur du pays (expédition)', price: 3500, delay: '2 à 4 jours', freeEligible: false },
+    { id: 'pickup', name: 'Retrait en boutique', price: 0, delay: 'Sur rendez-vous', freeEligible: true },
+  ],
+};
 const IMAGE_TYPES = {
   'image/jpeg': { extension: 'jpg', signature: (buffer) => buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff },
   'image/png': { extension: 'png', signature: (buffer) => buffer.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])) },
@@ -50,7 +66,7 @@ function repositoryConfig() {
   return { repository, branch };
 }
 
-async function githubRequest(path, options = {}) {
+async function githubRequest(path, options = {}, allowMissing = false) {
   const responseFromGitHub = await fetch(`https://api.github.com${path}`, {
     ...options,
     headers: {
@@ -73,6 +89,7 @@ async function githubRequest(path, options = {}) {
     if (status === 401 || status === 403) {
       throw new Error('GitHub a refusé l’accès. Vérifie le jeton et ses droits sur le dépôt.');
     }
+    if (status === 404 && allowMissing) return null;
     if (status === 404) throw new Error('Le dépôt, la branche ou un fichier de la boutique est introuvable.');
     if (status === 409 || status === 422) {
       throw new Error('Le dépôt a changé pendant l’enregistrement. Recharge les données puis réessaie.');
@@ -105,21 +122,41 @@ function text(value, field, maxLength, required = false) {
   return result;
 }
 
-function normalizeProducts(input, imageProductId = '') {
+function normalizeProducts(input, imageProductId = '', allowMissingIds = false) {
   if (!input || !Array.isArray(input.products) || input.products.length > 500) {
     throw new Error('Le catalogue doit contenir une liste valide de 500 produits maximum.');
   }
+  const reservedIds = new Set(input.products
+    .map((product) => (product && typeof product.id === 'string' ? product.id.trim() : ''))
+    .filter(Boolean));
   const ids = new Set();
+  let migratedIds = false;
   const products = input.products.map((product, index) => {
     if (!product || typeof product !== 'object' || Array.isArray(product)) {
       throw new Error(`La fiche produit numéro ${index + 1} est invalide.`);
     }
-    const id = text(product.id, 'référence', 80, true);
+    const name = text(product.name, 'nom', 120, true);
+    let id = text(product.id, 'référence', 80);
+    if (!id && allowMissingIds) {
+      const base = name.normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '')
+        .slice(0, 60) || `produit-${index + 1}`;
+      id = base;
+      let suffix = 2;
+      while (reservedIds.has(id) || ids.has(id)) {
+        id = `${base}-${suffix}`;
+        suffix += 1;
+      }
+      migratedIds = true;
+    }
+    if (!id) throw new Error('Chaque produit doit avoir une référence.');
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || ids.has(id)) {
       throw new Error(`La référence « ${id} » est invalide ou utilisée deux fois.`);
     }
     ids.add(id);
-    const name = text(product.name, 'nom', 120, true);
     const category = text(product.category, 'catégorie', 40, true);
     const image = text(product.image, 'photo', 500);
     if (!PRODUCT_CATEGORIES.includes(category)) {
@@ -147,7 +184,7 @@ function normalizeProducts(input, imageProductId = '') {
       available: product.available,
     };
   });
-  return { products };
+  return { products, migratedIds };
 }
 
 function normalizeSettings(settings) {
@@ -202,8 +239,8 @@ function validateImageUpload(upload, products) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '') || 'produit';
-  const path = `assets/img/products/${slug}-${Date.now()}-${crypto.randomBytes(3).toString('hex')}.${mediaType.extension}`;
-  product.image = `/${path}`;
+  const path = `${SITE_DIRECTORY}/assets/img/products/${slug}-${Date.now()}-${crypto.randomBytes(3).toString('hex')}.${mediaType.extension}`;
+  product.image = `/${path.slice(SITE_DIRECTORY.length + 1)}`;
   return { path, contentBase64: upload.contentBase64 };
 }
 
@@ -222,8 +259,8 @@ async function publishData(repository, branch, products, settings, image) {
   const productBlob = await createBlob(repository, JSON.stringify(products, null, 2) + '\n', 'utf-8');
   const settingsBlob = await createBlob(repository, JSON.stringify(settings, null, 2) + '\n', 'utf-8');
   entries.push(
-    { path: 'data/products.json', mode: '100644', type: 'blob', sha: productBlob.sha },
-    { path: 'data/settings.json', mode: '100644', type: 'blob', sha: settingsBlob.sha },
+    { path: `${SITE_DIRECTORY}/data/products.json`, mode: '100644', type: 'blob', sha: productBlob.sha },
+    { path: `${SITE_DIRECTORY}/data/settings.json`, mode: '100644', type: 'blob', sha: settingsBlob.sha },
   );
   if (image) {
     const imageBlob = await createBlob(repository, image.contentBase64, 'base64');
@@ -248,7 +285,10 @@ async function publishData(repository, branch, products, settings, image) {
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ sha: commit.sha, force: false }),
   });
-  return { commit: commit.sha, imagePath: image ? `/${image.path}` : null };
+  return {
+    commit: commit.sha,
+    imagePath: image ? `/${image.path.slice(SITE_DIRECTORY.length + 1)}` : null,
+  };
 }
 
 exports.handler = async (event, context) => {
@@ -265,14 +305,22 @@ exports.handler = async (event, context) => {
     const { repository, branch } = repositoryConfig();
     if (event.httpMethod === 'GET') {
       const [productFile, settingsFile] = await Promise.all([
-        githubRequest(`/repos/${repository}/contents/data/products.json?ref=${encodeURIComponent(branch)}`),
-        githubRequest(`/repos/${repository}/contents/data/settings.json?ref=${encodeURIComponent(branch)}`),
+        githubRequest(`/repos/${repository}/contents/${SITE_DIRECTORY}/data/products.json?ref=${encodeURIComponent(branch)}`),
+        githubRequest(`/repos/${repository}/contents/${SITE_DIRECTORY}/data/settings.json?ref=${encodeURIComponent(branch)}`, {}, true),
       ]);
-      const products = normalizeProducts(readGitHubJsonFile(productFile));
-      const settings = normalizeSettings(readGitHubJsonFile(settingsFile));
+      const products = normalizeProducts(readGitHubJsonFile(productFile), '', true);
+      const settings = normalizeSettings(settingsFile ? readGitHubJsonFile(settingsFile) : DEFAULT_SETTINGS);
+      const migrationWarnings = [];
+      if (!settingsFile) {
+        migrationWarnings.push('Le fichier data/settings.json est absent. Les réglages affichés sont des valeurs initiales; enregistre une modification pour les créer dans le dépôt.');
+      }
+      if (products.migratedIds) {
+        migrationWarnings.push('Certains produits n’avaient pas de référence. Des identifiants uniques leur ont été attribués; le prochain enregistrement les conservera dans le catalogue.');
+      }
       return response(200, {
         products: products.products,
         settings,
+        migrationWarnings,
       });
     }
 

@@ -4,6 +4,8 @@
   const loginStatus = document.getElementById('login-status');
   const productGrid = document.getElementById('product-grid');
   const emptyProducts = document.getElementById('empty-products');
+  const migrationNotice = document.getElementById('migration-notice');
+  const migrationWarningList = document.getElementById('migration-warning-list');
   const productDialog = document.getElementById('product-dialog');
   const guideDialog = document.getElementById('guide-dialog');
   const productForm = document.getElementById('product-form');
@@ -98,6 +100,13 @@
   function renderDashboard() {
     renderProducts();
     renderSettings();
+    const warnings = storeData.migrationWarnings || [];
+    migrationNotice.hidden = warnings.length === 0;
+    migrationWarningList.replaceChildren(...warnings.map((warning) => {
+      const item = document.createElement('li');
+      item.textContent = warning;
+      return item;
+    }));
     document.getElementById('stat-products').textContent = storeData.products.length;
     document.getElementById('stat-available').textContent = storeData.products.filter((product) => product.available).length;
     document.getElementById('stat-unavailable').textContent = storeData.products.filter((product) => !product.available).length;
@@ -222,7 +231,7 @@
 
   async function publishChanges(products, settings, imageUpload = null) {
     const result = await requestDashboard('POST', { products, settings, imageUpload });
-    storeData = { products: result.products, settings: result.settings };
+    storeData = { products: result.products, settings: result.settings, migrationWarnings: [] };
     renderDashboard();
     showToast(`${result.message}${result.commit ? ` Référence : ${result.commit.slice(0, 7)}.` : ''}`);
     return result;

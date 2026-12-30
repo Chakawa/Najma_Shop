@@ -18,7 +18,9 @@ Configuration requise dans Netlify :
 
 Le tableau de bord permet de créer, modifier et supprimer des produits, gérer le stock, les catégories, les prix et les photos JPEG/PNG/WebP (3 Mo maximum), ainsi que modifier le numéro WhatsApp et les zones/tarifs/délais de livraison. Chaque enregistrement crée un commit sur main; Netlify lance ensuite un nouveau déploiement. Attends la fin du déploiement puis actualise la boutique.
 
-Les nouveaux fichiers photo sont enregistrés dans assets/img/products/. Les visuels nommés « test-…-fictif.svg » sont des images fictives de démonstration; retire les produits de test après vérification.
+Dans le dépôt GitHub, le site étant dans le dossier najma-shop/, les modifications du tableau de bord sont enregistrées dans najma-shop/data/ et les nouvelles photos dans najma-shop/assets/img/products/.
+
+Les visuels nommés « test-…-fictif.svg » sont des images fictives de démonstration; retire les produits de test après vérification.
 
 Les guides visiteurs apparaissent à la première visite et peuvent être rouverts depuis « Parler avec Najma ». Une animation festive de petites étoiles/confettis tombe pendant les fêtes de fin d’année et se désactive si le visiteur a activé la réduction des animations de son appareil.
 
