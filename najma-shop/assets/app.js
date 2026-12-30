@@ -1,6 +1,7 @@
 const WA = '2250759387700';
 const FREE_DELIVERY_THRESHOLD = 25000;
 const image = (name) => `assets/img/${encodeURIComponent(name)}`;
+const CART_ICON = '<svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.4L21 8H6"/><path d="m9 8 2 4m5-4-2 4"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>';
 let entranceObserver;
 
 const deliveryZones = [
@@ -55,6 +56,59 @@ function toast(message) {
   element.textContent = message;
   element.classList.add('show');
   window.setTimeout(() => element.classList.remove('show'), 2200);
+}
+
+function initializeFloatingAdvisor() {
+  if (document.getElementById('najma-advisor-toggle')) return;
+
+  const panel = document.createElement('section');
+  panel.id = 'najma-advisor-panel';
+  panel.className = 'najma-advisor-panel';
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-labelledby', 'najma-advisor-title');
+  panel.hidden = true;
+  panel.innerHTML = `
+    <div class="advisor-header">
+      <img class="advisor-avatar" src="${image('najma_img.jpeg')}" alt="">
+      <div><strong id="najma-advisor-title">Najma</strong><span>Votre conseillère boutique</span></div>
+      <button class="advisor-close" type="button" aria-label="Fermer la conversation">×</button>
+    </div>
+    <div class="advisor-body">
+      <p class="advisor-message">Salam ! Je suis Najma ✨<br>Comment puis-je vous aider aujourd’hui ?</p>
+      <p class="advisor-prompt">Choisissez un sujet :</p>
+      <div class="advisor-actions">
+        <a class="advisor-action" href="boutique.html">Découvrir la boutique <span aria-hidden="true">→</span></a>
+        <a class="advisor-action" href="livraison.html">Livraison & tarifs <span aria-hidden="true">→</span></a>
+        <a class="advisor-action advisor-action-primary" href="https://wa.me/${WA}?text=${encodeURIComponent('Salam Najma Shop, je souhaite parler à une conseillère.')}" target="_blank" rel="noopener">Parler sur WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="advisor-note">Une conseillère vous répond directement sur WhatsApp.</p>
+    </div>`;
+
+  const toggle = document.createElement('button');
+  toggle.id = 'najma-advisor-toggle';
+  toggle.className = 'najma-advisor-toggle';
+  toggle.type = 'button';
+  toggle.setAttribute('aria-controls', panel.id);
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-label', 'Parler avec Najma, conseillère boutique');
+  toggle.innerHTML = `
+    <span class="advisor-launcher-avatar"><img src="${image('najma_img.jpeg')}" alt=""></span>
+    <span class="advisor-launcher-label"><strong>Parler avec Najma</strong><small>Votre conseillère</small></span>
+    <span class="advisor-launcher-spark" aria-hidden="true">✦</span>`;
+
+  document.body.append(panel, toggle);
+  const closeButton = panel.querySelector('.advisor-close');
+  const setOpen = (isOpen) => {
+    panel.hidden = !isOpen;
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    if (isOpen) closeButton.focus();
+    else toggle.focus();
+  };
+  toggle.addEventListener('click', () => setOpen(panel.hidden));
+  closeButton.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !panel.hidden) setOpen(false);
+  });
 }
 
 function escapeHtml(value) {
@@ -427,14 +481,28 @@ function personalizeBranding() {
   document.querySelectorAll('.head-actions a[aria-label="Panier"]').forEach((link) => {
     link.classList.add('cart-button');
     link.setAttribute('aria-label', 'Ouvrir mon panier');
-    link.innerHTML = `<span class="cart-icon" aria-hidden="true">♧</span><span class="cart-label">Panier</span><span class="count">0</span>`;
+    link.innerHTML = `${CART_ICON}<span class="cart-label">Panier</span><span class="count">0</span>`;
   });
+  document.querySelectorAll('.head-actions a[aria-label="Rechercher"]').forEach((link) => link.remove());
+  const primaryNav = document.querySelector('.navlinks');
+  if (primaryNav && !primaryNav.querySelector('[data-admin-link]')) {
+    const adminLink = document.createElement('a');
+    adminLink.href = '/admin/';
+    adminLink.className = 'admin-nav-link';
+    adminLink.dataset.adminLink = '';
+    adminLink.textContent = 'Administration';
+    primaryNav.append(adminLink);
+  }
   document.querySelectorAll('.mobile-nav a[href="panier.html"]').forEach((link) => {
     link.classList.add('mobile-cart-link');
-    const badge = document.createElement('span');
-    badge.className = 'count mobile-count';
-    badge.setAttribute('aria-hidden', 'true');
-    link.appendChild(badge);
+    const icon = link.querySelector('b');
+    if (icon) icon.innerHTML = CART_ICON;
+    if (!link.querySelector('.mobile-count')) {
+      const badge = document.createElement('span');
+      badge.className = 'count mobile-count';
+      badge.setAttribute('aria-hidden', 'true');
+      link.appendChild(badge);
+    }
   });
 
   document.querySelectorAll('.filters .filter').forEach((button) => {
@@ -494,7 +562,7 @@ function personalizeBranding() {
   const footerContact = document.querySelector('.footer-grid > div:last-child');
   if (footerContact && !footerContact.querySelector('[data-admin-link]')) {
     const adminLink = document.createElement('a');
-    adminLink.href = 'admin/';
+    adminLink.href = '/admin/';
     adminLink.dataset.adminLink = '';
     adminLink.setAttribute('aria-label', 'Ouvrir l’administration Najma Shop');
     adminLink.textContent = 'Espace administration →';
@@ -524,6 +592,7 @@ function personalizeBranding() {
   document.querySelectorAll('a[target="_blank"]').forEach((link) => {
     link.rel = 'noopener';
   });
+  initializeFloatingAdvisor();
   const filters = document.querySelector('.filters');
   if (filters && !filters.querySelector('[data-cat="Hijabs"]')) {
     const hijabFilter = document.createElement('button');
