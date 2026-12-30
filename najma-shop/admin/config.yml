@@ -1,0 +1,62 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/img/products"
+public_folder: "/assets/img/products"
+
+collections:
+  - name: "catalogue"
+    label: "Catalogue produits"
+    files:
+      - name: "products"
+        label: "Produits"
+        file: "data/products.json"
+        format: "json"
+        fields:
+          - label: "Produits"
+            name: "products"
+            widget: "list"
+            label_singular: "Produit"
+            summary: "{{fields.name}} — {{fields.category}}"
+            fields:
+              - label: "Nom du produit"
+                name: "name"
+                widget: "string"
+              - label: "Référence (laisser vide pour la générer)"
+                name: "id"
+                widget: "string"
+                required: false
+              - label: "Catégorie"
+                name: "category"
+                widget: "select"
+                options:
+                  - "Hijabs"
+                  - "Voiles"
+                  - "Sandales"
+                  - "Soins visage"
+              - label: "Prix en FCFA (laisser vide pour « prix sur demande »)"
+                name: "price"
+                widget: "number"
+                value_type: "int"
+                min: 0
+                required: false
+              - label: "Texte du prix (facultatif)"
+                name: "priceLabel"
+                widget: "string"
+                required: false
+              - label: "Étiquette"
+                name: "tag"
+                widget: "string"
+                required: false
+              - label: "Photo"
+                name: "image"
+                widget: "image"
+              - label: "Description"
+                name: "desc"
+                widget: "text"
+                required: false
+              - label: "Disponible à la vente"
+                name: "available"
+                widget: "boolean"
+                default: true

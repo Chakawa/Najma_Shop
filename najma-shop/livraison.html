@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consultez les tarifs et délais de livraison Najma Shop à Abidjan et en Côte d'Ivoire.">
+  <meta name="theme-color" content="#fffaf7">
+  <title>Livraison & FAQ | Najma Shop</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="announcement">L'ÉLÉGANCE AU QUOTIDIEN · COMMANDES SUR WHATSAPP</div>
+  <header class="header">
+    <div class="head-inner">
+      <button class="icon-btn menu-toggle" aria-label="Ouvrir le menu">☰</button>
+      <a class="logo" href="index.html">☾ NAJMA<small>SHOP</small></a>
+      <nav class="navlinks" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="boutique.html">Boutique</a>
+        <a href="apropos.html">Notre histoire</a>
+        <a href="livraison.html">Livraison & FAQ</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="head-actions">
+        <a href="boutique.html" aria-label="Rechercher">⌕</a>
+        <a href="panier.html" aria-label="Panier">♧<span class="count">0</span></a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero">
+      <span class="eyebrow">Livraison en Côte d'Ivoire</span>
+      <h1 class="page-title">Les frais, clairement.</h1>
+      <p>Choisissez votre zone : les frais et délais sont affichés immédiatement.</p>
+    </section>
+    <section class="container section" id="tarifs">
+      <div class="shipping-promo">
+        <span class="shipping-promo-icon" aria-hidden="true">✦</span>
+        <div>
+          <strong>Livraison offerte dès 25 000 FCFA</strong>
+          <p>À Abidjan et ses environs. Sélectionnez votre zone pour voir le tarif.</p>
+        </div>
+      </div>
+      <div class="shipping-grid">
+        <section class="shipping-card shipping-calculator" aria-labelledby="calculator-title">
+          <span class="eyebrow">Estimation immédiate</span>
+          <h2 id="calculator-title">Calculateur de livraison</h2>
+          <label for="shipping-zone">Votre zone</label>
+          <select class="field" id="shipping-zone">
+            <option value="">Choisir une zone</option>
+          </select>
+          <label for="shipping-subtotal">Montant de vos achats (FCFA)</label>
+          <input class="field" id="shipping-subtotal" type="number" min="0" step="500" inputmode="numeric" placeholder="Ex. 10 000">
+          <div class="shipping-estimate" id="shipping-estimate" aria-live="polite">
+            Choisissez une zone pour afficher le tarif.
+          </div>
+          <p class="shipping-note">Le délai est indicatif et sera confirmé avec vous lors de la commande.</p>
+          <a class="btn btn-rose" href="boutique.html">Découvrir la boutique →</a>
+        </section>
+        <section class="shipping-card shipping-table-card" aria-labelledby="tariff-title">
+          <span class="eyebrow">Nos zones desservies</span>
+          <h2 id="tariff-title">Zones et tarifs</h2>
+          <div class="table-wrap">
+            <table class="shipping-table">
+              <thead><tr><th scope="col">Zone</th><th scope="col">Frais</th><th scope="col">Délai</th></tr></thead>
+              <tbody id="delivery-rates"></tbody>
+            </table>
+          </div>
+          <p class="shipping-note">Dès 25 000 FCFA d'achats, la livraison est offerte dans les zones d'Abidjan et environs indiquées.</p>
+        </section>
+      </div>
+    </section>
+    <section class="section faq-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Un dernier détail</span>
+          <h2>Questions fréquentes</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Comment passer une commande ?</summary>
+            <p>Ajoutez vos articles au panier, sélectionnez votre zone de livraison, puis envoyez le récapitulatif sur WhatsApp.</p>
+          </details>
+          <details>
+            <summary>La livraison offerte s'applique-t-elle partout ?</summary>
+            <p>Elle s'applique dès 25 000 FCFA d'achats à Abidjan et dans les environs. Les expéditions vers l'intérieur du pays restent au tarif indiqué.</p>
+          </details>
+          <details>
+            <summary>Quels sont les moyens de paiement ?</summary>
+            <p>Les moyens de paiement sont confirmés directement avec Najma Shop lors de l'échange sur WhatsApp.</p>
+          </details>
+          <details>
+            <summary>Les délais peuvent-ils changer ?</summary>
+            <p>Les délais affichés sont indicatifs. Notre équipe confirme la disponibilité, le créneau et le délai final au moment de la commande.</p>
+          </details>
+        </div>
+        <div class="shipping-contact">
+          <p>Besoin d'aide pour ta livraison ? Écris-nous, on t'accompagne.</p>
+          <a class="btn btn-rose" href="https://wa.me/2250759387700?text=Salam%20Najma%20Shop%2C%20j'ai%20une%20question%20sur%20la%20livraison." target="_blank" rel="noopener">Écrire sur WhatsApp →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html">☾ NAJMA<small>SHOP</small></a>
+        <p>L'élégance qui vous couvre, le soin qui vous révèle.<br>Une sélection pensée pour sublimer votre quotidien.</p>
+        <p>♡ Merci de faire partie de l'aventure Najma Shop.</p>
+      </div>
+      <div>
+        <h4>Explorer</h4>
+        <p><a href="boutique.html">Toute la boutique</a><br><a href="boutique.html?cat=Hijabs">Hijabs</a><br><a href="boutique.html?cat=Voiles">Voiles</a><br><a href="boutique.html?cat=Sandales">Sandales</a><br><a href="boutique.html?cat=Soins%20visage">Soins visage</a></p>
+      </div>
+      <div>
+        <h4>Informations</h4>
+        <p><a href="apropos.html">À propos</a><br><a href="livraison.html#tarifs">Tarifs de livraison</a><br><a href="contact.html">Nous contacter</a></p>
+      </div>
+      <div>
+        <h4>Restons en contact</h4>
+        <p>WhatsApp : +225 07 59 38 77 00<br>TikTok : <a href="https://www.tiktok.com/@najmashop3" target="_blank" rel="noopener">@najmashop3</a></p>
+        <a href="https://wa.me/2250759387700" target="_blank" rel="noopener">Discuter avec nous →</a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Najma Shop. Tous droits réservés.</div>
+  </footer>
+  <nav class="mobile-nav" aria-label="Navigation mobile">
+    <a href="index.html"><b>⌂</b>Accueil</a>
+    <a href="boutique.html"><b>▦</b>Boutique</a>
+    <a href="https://wa.me/2250759387700"><b>♡</b>WhatsApp</a>
+    <a href="panier.html"><b>♧</b>Panier</a>
+    <a href="contact.html"><b>☏</b>Contact</a>
+  </nav>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
