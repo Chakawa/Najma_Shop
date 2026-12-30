@@ -93,6 +93,16 @@
       "image": "/assets/img/WhatsApp Image 2026-12-30 at 08.49.54 (5).jpeg",
       "desc": "Une sélection de soins et masques visage. Les références et les informations figurant sur les produits sont à vérifier avant achat.",
       "available": true
+    },
+    {
+      "id": "hijab-en-coton-rouge",
+      "name": "Hijab en coton rouge",
+      "category": "Hijabs",
+      "price": 8000,
+      "tag": "Élégance",
+      "image": "/assets/img/products/hijab-en-coton-rouge-1798669201824-b231a4.jpg",
+      "desc": "Un hijab en coton rouge est un foulard modeste respirant et doux, pensé pour un usage quotidien comme pour des occasions plus habillées, avec un rendu qui varie selon le tissage (jersey, voile ou mélange modal/viscose)",
+      "available": true
     }
   ],
   "migratedIds": false
