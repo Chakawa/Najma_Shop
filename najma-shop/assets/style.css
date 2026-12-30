@@ -947,3 +947,201 @@ html[data-theme="dark"] .advisor-action-primary:hover { border-color: #6040b0; b
   .najma-advisor-toggle, .najma-advisor-panel { animation: none; }
   .najma-advisor-toggle:hover, .advisor-action:hover { transform: none; }
 }
+
+.najma-whatsapp-float {
+  position: fixed;
+  z-index: 46;
+  right: 20px;
+  bottom: 22px;
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 999px;
+  background: #168a57;
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(13, 88, 55, .28);
+  font-size: 13px;
+  font-weight: 700;
+  transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.najma-whatsapp-float:hover {
+  transform: translateY(-3px);
+  background: #0e7447;
+  box-shadow: 0 14px 34px rgba(13, 88, 55, .34);
+}
+
+.najma-whatsapp-float svg { width: 23px; height: 23px; flex: 0 0 auto; }
+
+.welcome-open { overflow: hidden; }
+
+.welcome-overlay {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 78px 22px 24px;
+  background: rgba(49, 32, 38, .56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.welcome-overlay[hidden] { display: none; }
+
+.welcome-modal {
+  position: relative;
+  width: min(520px, 100%);
+  padding: 77px 36px 29px;
+  border: 1px solid rgba(255, 255, 255, .82);
+  border-radius: 30px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 25px 80px rgba(39, 24, 31, .28);
+  text-align: center;
+  animation: welcome-rise .28s cubic-bezier(.2, .8, .2, 1);
+}
+
+.welcome-mascot {
+  position: absolute;
+  top: -57px;
+  left: 50%;
+  width: 128px;
+  height: 128px;
+  transform: translateX(-50%);
+  border: 5px solid var(--surface);
+  border-radius: 50%;
+  background: var(--rose-soft);
+  box-shadow: 0 10px 26px rgba(52, 36, 37, .16);
+  object-fit: cover;
+  object-position: center 12%;
+}
+
+.welcome-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 22px;
+}
+
+.welcome-modal .eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.welcome-modal h2 {
+  margin: 4px 0 10px;
+  font: 700 clamp(25px, 5vw, 34px)/1.16 var(--display);
+}
+
+.welcome-modal p {
+  margin: 0 auto 17px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.welcome-actions { display: grid; gap: 9px; }
+.welcome-actions .btn { width: 100%; min-height: 48px; justify-content: center; font-size: 13px; }
+.welcome-device-note { margin: 14px 0 0 !important; font-size: 10px !important; }
+
+.welcome-progress {
+  height: 5px;
+  overflow: hidden;
+  margin: 14px 0 12px;
+  border-radius: 99px;
+  background: var(--rose-soft);
+}
+
+.welcome-progress span {
+  display: block;
+  width: 25%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--rose), #d77a7e);
+  transition: width .25s ease;
+}
+
+.welcome-step-count {
+  margin: 0 0 5px !important;
+  color: var(--rose) !important;
+  font-size: 10px !important;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.welcome-step-description { min-height: 66px; }
+
+.welcome-shop-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 17px;
+  color: var(--rose-dark);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.welcome-tour-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.welcome-tour-controls .btn { min-height: 46px; justify-content: center; font-size: 12px; }
+.welcome-tour-controls .btn:disabled { opacity: .48; cursor: not-allowed; }
+.welcome-skip {
+  margin-top: 15px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@keyframes welcome-rise {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 650px) {
+  .najma-whatsapp-float {
+    right: 12px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    width: 54px;
+    min-height: 54px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .najma-whatsapp-float span { display: none; }
+  .welcome-overlay { padding: 72px 14px 20px; }
+  .welcome-modal { padding: 70px 20px 23px; border-radius: 25px; }
+  .welcome-mascot { top: -52px; width: 116px; height: 116px; }
+  .welcome-modal p { font-size: 12px; }
+  .welcome-step-description { min-height: 80px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-modal { animation: none; }
+  .welcome-progress span { transition: none; }
+  .najma-whatsapp-float:hover { transform: none; }
+}

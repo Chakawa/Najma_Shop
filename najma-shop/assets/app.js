@@ -1,25 +1,15 @@
-const WA = '2250759387700';
-const FREE_DELIVERY_THRESHOLD = 25000;
+let WA = '';
+let FREE_DELIVERY_THRESHOLD = 0;
+let deliveryZones = [];
 const image = (name) => `assets/img/${encodeURIComponent(name)}`;
 const CART_ICON = '<svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.4L21 8H6"/><path d="m9 8 2 4m5-4-2 4"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>';
 let entranceObserver;
-
-const deliveryZones = [
-  { id: 'cocody', name: 'Abidjan – Cocody', price: 1000, delay: 'Le jour même', freeEligible: true },
-  { id: 'plateau', name: 'Abidjan – Plateau', price: 1000, delay: 'Le jour même', freeEligible: true },
-  { id: 'marcory', name: 'Abidjan – Marcory / Treichville / Koumassi', price: 1000, delay: 'Le jour même', freeEligible: true },
-  { id: 'yopougon', name: 'Abidjan – Yopougon', price: 1500, delay: 'Le jour même', freeEligible: true },
-  { id: 'abobo', name: 'Abidjan – Abobo / Adjamé', price: 1500, delay: 'Le jour même', freeEligible: true },
-  { id: 'port-bouet', name: 'Abidjan – Port-Bouët', price: 1500, delay: '24 h', freeEligible: true },
-  { id: 'bingerville', name: 'Bingerville / Anyama', price: 2000, delay: '24 h', freeEligible: true },
-  { id: 'interior', name: 'Intérieur du pays (expédition)', price: 3500, delay: '2 à 4 jours', freeEligible: false },
-  { id: 'pickup', name: 'Retrait en boutique', price: 0, delay: 'Sur rendez-vous', freeEligible: true },
-];
 
 let products = [];
 
 const money = (amount) => `${new Intl.NumberFormat('fr-FR').format(amount)} F`;
 const deliveryMoney = (amount) => `${new Intl.NumberFormat('fr-FR').format(amount)} FCFA`;
+const formattedWhatsApp = () => `+${WA.slice(0, 3)} ${WA.slice(3).replace(/(\d{2})(?=\d)/g, '$1 ').trim()}`;
 
 function readCart() {
   return JSON.parse(localStorage.getItem('najmaCart') || '[]');
@@ -80,6 +70,7 @@ function initializeFloatingAdvisor() {
         <a class="advisor-action" href="boutique.html">Découvrir la boutique <span aria-hidden="true">→</span></a>
         <a class="advisor-action" href="livraison.html">Livraison & tarifs <span aria-hidden="true">→</span></a>
         <a class="advisor-action advisor-action-primary" href="https://wa.me/${WA}?text=${encodeURIComponent('Salam Najma Shop, je souhaite parler à une conseillère.')}" target="_blank" rel="noopener">Parler sur WhatsApp <span aria-hidden="true">↗</span></a>
+        <button class="advisor-action advisor-guide-action" type="button">Revoir le guide <span aria-hidden="true">↻</span></button>
       </div>
       <p class="advisor-note">Une conseillère vous répond directement sur WhatsApp.</p>
     </div>`;
@@ -106,9 +97,162 @@ function initializeFloatingAdvisor() {
   };
   toggle.addEventListener('click', () => setOpen(panel.hidden));
   closeButton.addEventListener('click', () => setOpen(false));
+  panel.querySelector('.advisor-guide-action').addEventListener('click', () => {
+    setOpen(false);
+    document.dispatchEvent(new Event('najma:open-guide'));
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !panel.hidden) setOpen(false);
   });
+}
+
+function initializeFloatingWhatsApp() {
+  if (document.getElementById('najma-whatsapp-float')) return;
+  const link = document.createElement('a');
+  link.id = 'najma-whatsapp-float';
+  link.className = 'najma-whatsapp-float';
+  link.href = `https://wa.me/${WA}?text=${encodeURIComponent('Salam Najma Shop, je souhaite avoir des informations sur vos produits.')}`;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.setAttribute('aria-label', 'Contacter Najma Shop sur WhatsApp');
+  link.innerHTML = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-3.8a8.2 8.2 0 1 1 15.1-4.5Z"/>
+      <path d="M9 8.7c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4 0 .6l-.5.6c-.2.2-.2.4 0 .6.4.7 1 1.2 1.7 1.6.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.2.1.3.3.3.5 0 .5-.2 1-.6 1.3-.4.4-1 .6-1.6.5-1.1-.2-2.4-.8-3.6-2-1.1-1.1-1.8-2.4-2-3.4-.1-.6.1-1.1.5-1.5Z"/>
+    </svg>
+    <span>WhatsApp</span>`;
+  document.body.append(link);
+}
+
+function initializeWelcomeGuide() {
+  if (document.getElementById('najma-welcome-overlay')) return;
+  const overlay = document.createElement('div');
+  overlay.id = 'najma-welcome-overlay';
+  overlay.className = 'welcome-overlay';
+  overlay.hidden = true;
+  overlay.innerHTML = `
+    <section class="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <button class="welcome-close" type="button" aria-label="Fermer le guide">×</button>
+      <img class="welcome-mascot" src="${image('najma_img.jpeg')}" alt="Najma, votre conseillère">
+      <div class="welcome-intro">
+        <span class="eyebrow">Bienvenue chez Najma Shop</span>
+        <h2 id="welcome-title">Salam, bienvenue dans la boutique !</h2>
+        <p>Hijabs, voiles, sandales et soins : je vous montre comment trouver votre prochain coup de cœur et commander simplement.</p>
+        <div class="welcome-actions">
+          <button class="btn btn-rose" id="welcome-start" type="button">Faire la visite (1 minute)</button>
+          <button class="btn btn-light" id="welcome-enter" type="button">Entrer dans la boutique</button>
+        </div>
+        <p class="welcome-device-note">La boutique s’adapte à votre écran, sur téléphone comme sur ordinateur.</p>
+      </div>
+      <div class="welcome-tour" hidden>
+        <span class="eyebrow">Votre visite Najma</span>
+        <div class="welcome-progress" aria-hidden="true"><span></span></div>
+        <p class="welcome-step-count" aria-live="polite"></p>
+        <h2 class="welcome-step-title" id="welcome-step-title"></h2>
+        <p class="welcome-step-description"></p>
+        <a class="welcome-shop-link" href="boutique.html">Ouvrir la boutique <span aria-hidden="true">→</span></a>
+        <div class="welcome-tour-controls">
+          <button class="btn btn-light welcome-previous" type="button">Précédent</button>
+          <button class="btn btn-rose welcome-next" type="button">Suivant →</button>
+        </div>
+        <button class="welcome-skip" type="button">Fermer la visite</button>
+      </div>
+    </section>`;
+  document.body.append(overlay);
+
+  const intro = overlay.querySelector('.welcome-intro');
+  const tour = overlay.querySelector('.welcome-tour');
+  const modal = overlay.querySelector('.welcome-modal');
+  const startButton = overlay.querySelector('#welcome-start');
+  const closeButton = overlay.querySelector('.welcome-close');
+  const previousButton = overlay.querySelector('.welcome-previous');
+  const nextButton = overlay.querySelector('.welcome-next');
+  const steps = [
+    { title: '1. Parcourez les collections', description: 'Ouvrez la boutique, choisissez une catégorie ou recherchez un produit par son nom.' },
+    { title: '2. Vérifiez le produit', description: 'Ouvrez une fiche pour voir la photo, le prix et la disponibilité. Les articles en rupture sont indiqués clairement.' },
+    { title: '3. Préparez votre commande', description: 'Ajoutez les articles disponibles au panier, choisissez votre zone de livraison, puis vérifiez le récapitulatif.' },
+    { title: '4. Commandez avec Najma', description: 'Envoyez votre commande sur WhatsApp. Le bouton WhatsApp flottant et « Parler avec Najma » restent disponibles pour vous aider.' },
+  ];
+  let stepIndex = 0;
+  let returnFocus = null;
+
+  const closeGuide = () => {
+    localStorage.setItem('najmaWelcomeSeen', 'true');
+    overlay.hidden = true;
+    document.body.classList.remove('welcome-open');
+    returnFocus?.focus();
+  };
+  const renderStep = () => {
+    const step = steps[stepIndex];
+    overlay.querySelector('.welcome-step-count').textContent = `Étape ${stepIndex + 1} sur ${steps.length}`;
+    overlay.querySelector('.welcome-step-title').textContent = step.title;
+    overlay.querySelector('.welcome-step-description').textContent = step.description;
+    overlay.querySelector('.welcome-progress span').style.width = `${((stepIndex + 1) / steps.length) * 100}%`;
+    previousButton.disabled = stepIndex === 0;
+    nextButton.textContent = stepIndex === steps.length - 1 ? 'Terminer' : 'Suivant →';
+  };
+  const showGuide = (startTour = false) => {
+    if (overlay.hidden) returnFocus = document.activeElement;
+    overlay.hidden = false;
+    document.body.classList.add('welcome-open');
+    intro.hidden = startTour;
+    tour.hidden = !startTour;
+    modal.setAttribute('aria-labelledby', startTour ? 'welcome-step-title' : 'welcome-title');
+    if (startTour) {
+      stepIndex = 0;
+      renderStep();
+      nextButton.focus();
+    } else {
+      startButton.focus();
+    }
+  };
+
+  startButton.addEventListener('click', () => {
+    localStorage.setItem('najmaWelcomeSeen', 'true');
+    showGuide(true);
+  });
+  overlay.querySelector('#welcome-enter').addEventListener('click', closeGuide);
+  previousButton.addEventListener('click', () => {
+    if (stepIndex === 0) return;
+    stepIndex -= 1;
+    renderStep();
+  });
+  nextButton.addEventListener('click', () => {
+    if (stepIndex === steps.length - 1) {
+      closeGuide();
+      return;
+    }
+    stepIndex += 1;
+    renderStep();
+  });
+  overlay.querySelector('.welcome-skip').addEventListener('click', closeGuide);
+  closeButton.addEventListener('click', closeGuide);
+  overlay.addEventListener('click', (event) => {
+    if (event.target === overlay) closeGuide();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (overlay.hidden) return;
+    if (event.key === 'Escape') {
+      closeGuide();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const focusable = [...overlay.querySelectorAll('button:not(:disabled), a[href]')]
+      .filter((element) => element.getClientRects().length);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+  document.addEventListener('najma:open-guide', () => showGuide(true));
+
+  if (localStorage.getItem('najmaWelcomeSeen') !== 'true') showGuide();
 }
 
 function escapeHtml(value) {
@@ -319,13 +463,13 @@ function initializeShippingCalculator() {
   if (!zoneSelect || !amountInput || !tableBody) return;
 
   zoneSelect.insertAdjacentHTML('beforeend', deliveryZones.map((zone) => (
-    `<option value="${zone.id}">${zone.name}</option>`
+    `<option value="${escapeHtml(zone.id)}">${escapeHtml(zone.name)}</option>`
   )).join(''));
   tableBody.innerHTML = deliveryZones.map((zone) => `
     <tr>
-      <td>${zone.name}</td>
+      <td>${escapeHtml(zone.name)}</td>
       <td>${zone.price === 0 ? 'Gratuit' : deliveryMoney(zone.price)}</td>
-      <td>${zone.delay}</td>
+      <td>${escapeHtml(zone.delay)}</td>
     </tr>`).join('');
 
   const savedZone = localStorage.getItem('najmaDeliveryZone') || '';
@@ -348,7 +492,7 @@ function updateShippingEstimate() {
     return;
   }
   const delivery = deliveryCost(zone, subtotal);
-  result.innerHTML = `<span>Frais de livraison</span><strong>${delivery.isFree || delivery.fee === 0 ? 'Offerte' : deliveryMoney(delivery.fee)}</strong><span>Délai indicatif</span><strong>${zone.delay}</strong>${subtotal ? `<span>Total estimé</span><strong>${deliveryMoney(subtotal + delivery.fee)}</strong>` : ''}`;
+  result.innerHTML = `<span>Frais de livraison</span><strong>${delivery.isFree || delivery.fee === 0 ? 'Offerte' : deliveryMoney(delivery.fee)}</strong><span>Délai indicatif</span><strong>${escapeHtml(zone.delay)}</strong>${subtotal ? `<span>Total estimé</span><strong>${deliveryMoney(subtotal + delivery.fee)}</strong>` : ''}`;
   result.classList.add('has-estimate');
 }
 
@@ -400,13 +544,13 @@ function renderCart() {
         <label class="delivery-label" for="delivery-zone">Votre zone de livraison</label>
         <select id="delivery-zone" class="field">
           <option value="">Choisir une zone</option>
-          ${deliveryZones.map((zone) => `<option value="${zone.id}">${zone.name}</option>`).join('')}
+          ${deliveryZones.map((zone) => `<option value="${escapeHtml(zone.id)}">${escapeHtml(zone.name)}</option>`).join('')}
         </select>
         <p id="delivery-result" class="delivery-result" aria-live="polite"></p>
         <div class="summary-line"><span>Livraison</span><strong id="delivery-fee">À confirmer</strong></div>
         <div class="summary-line" style="font-weight:700;font-size:15px"><span>Total estimé</span><strong id="cart-total">${money(total)}</strong></div>
         <button class="btn btn-rose" onclick="checkout()">Commander sur WhatsApp →</button>
-        <p class="shipping-note">Livraison offerte dès 25 000 FCFA à Abidjan et ses environs.</p>
+        <p class="shipping-note">Livraison offerte dès ${deliveryMoney(FREE_DELIVERY_THRESHOLD)} dans les zones éligibles.</p>
       </aside>
     </div>`;
   const zoneSelect = document.getElementById('delivery-zone');
@@ -460,6 +604,21 @@ function checkout() {
 }
 
 function personalizeBranding() {
+  const formattedPhone = formattedWhatsApp();
+  document.querySelectorAll('a[href*="wa.me/"]').forEach((link) => {
+    const url = new URL(link.href, location.href);
+    if (url.hostname !== 'wa.me') return;
+    url.pathname = `/${WA}`;
+    link.href = url.href;
+  });
+  const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let textNode = textWalker.nextNode();
+  while (textNode) {
+    textNode.nodeValue = textNode.nodeValue
+      .replace(/\+225 07 59 38 77 00/g, formattedPhone)
+      .replace(/25\s*000 FCFA/g, deliveryMoney(FREE_DELIVERY_THRESHOLD));
+    textNode = textWalker.nextNode();
+  }
   document.querySelectorAll('.logo').forEach((logo) => {
     logo.innerHTML = `<img src="${image('najmashop_logo.png')}" alt=""><span>Najma<small>HIJABS · VOILES</small></span>`;
     logo.setAttribute('aria-label', 'Najma Shop');
@@ -557,7 +716,7 @@ function personalizeBranding() {
     editorialImage.src = image('WhatsApp Image 2026-12-30 at 08.49.54 (3).jpeg');
   });
   document.querySelectorAll('.footer-grid > div:last-child p').forEach((contact) => {
-    contact.innerHTML = 'WhatsApp : +225 07 59 38 77 00<br>TikTok : <a href="https://www.tiktok.com/@najmashop3" target="_blank" rel="noopener">@najmashop3</a>';
+    contact.innerHTML = `WhatsApp : ${formattedPhone}<br>TikTok : <a href="https://www.tiktok.com/@najmashop3" target="_blank" rel="noopener">@najmashop3</a>`;
   });
   const footerContact = document.querySelector('.footer-grid > div:last-child');
   if (footerContact && !footerContact.querySelector('[data-admin-link]')) {
@@ -644,8 +803,50 @@ function normalizeProducts(catalogue) {
   });
 }
 
+function normalizeStoreSettings(settings) {
+  if (!settings || typeof settings !== 'object' || Array.isArray(settings)) {
+    throw new Error('Le fichier de paramètres boutique doit contenir un objet.');
+  }
+  const whatsappNumber = String(settings.whatsappNumber || '').replace(/\D/g, '');
+  if (settings.freeDeliveryThreshold === null || settings.freeDeliveryThreshold === undefined
+    || settings.freeDeliveryThreshold === '') {
+    throw new Error('Renseignez le seuil de livraison offerte.');
+  }
+  const freeDeliveryThreshold = Number(settings.freeDeliveryThreshold);
+  if (whatsappNumber.length < 8 || whatsappNumber.length > 15) {
+    throw new Error('Le numéro WhatsApp doit contenir entre 8 et 15 chiffres avec son indicatif.');
+  }
+  if (!Number.isInteger(freeDeliveryThreshold) || freeDeliveryThreshold < 0) {
+    throw new Error('Le seuil de livraison offerte doit être un nombre entier positif.');
+  }
+  if (!Array.isArray(settings.deliveryZones) || settings.deliveryZones.length === 0) {
+    throw new Error('Ajoutez au moins une zone de livraison dans les paramètres boutique.');
+  }
+
+  const ids = new Set();
+  const zones = settings.deliveryZones.map((zone, index) => {
+    if (!zone || typeof zone !== 'object') {
+      throw new Error(`La zone de livraison numéro ${index + 1} est invalide.`);
+    }
+    const id = String(zone.id || '').trim();
+    const name = String(zone.name || '').trim();
+    const delay = String(zone.delay || '').trim();
+    const price = Number(zone.price);
+    if (!id || !name || !delay || zone.price === null || zone.price === undefined || zone.price === ''
+      || !Number.isInteger(price) || price < 0
+      || typeof zone.freeEligible !== 'boolean') {
+      throw new Error(`La zone de livraison numéro ${index + 1} contient des champs invalides.`);
+    }
+    if (ids.has(id)) throw new Error(`L’identifiant de zone « ${id} » est en double.`);
+    ids.add(id);
+    return { id, name, delay, price, freeEligible: zone.freeEligible };
+  });
+
+  return { whatsappNumber, freeDeliveryThreshold, deliveryZones: zones };
+}
+
 function showCatalogueError() {
-  const message = '<p class="catalogue-error" role="alert">La boutique ne peut pas charger son catalogue pour le moment. Merci de réessayer plus tard ou de nous contacter sur WhatsApp.</p>';
+  const message = '<p class="catalogue-error" role="alert">La boutique est temporairement indisponible. Merci de réessayer plus tard.</p>';
   ['featured', 'shop-products', 'product-detail'].forEach((id) => {
     const element = document.getElementById(id);
     if (element) element.innerHTML = message;
@@ -654,6 +855,8 @@ function showCatalogueError() {
 
 function initializePage() {
   personalizeBranding();
+  initializeFloatingWhatsApp();
+  initializeWelcomeGuide();
   setupThemeToggle();
   updateCount();
   renderFeatured();
@@ -705,12 +908,21 @@ function initializePage() {
 
 document.addEventListener('DOMContentLoaded', async () => {
   try {
-    const response = await fetch('data/products.json', { cache: 'no-store' });
-    if (!response.ok) throw new Error(`Catalogue indisponible (HTTP ${response.status}).`);
-    products = normalizeProducts(await response.json());
+    const [catalogueResponse, settingsResponse] = await Promise.all([
+      fetch('data/products.json', { cache: 'no-store' }),
+      fetch('data/settings.json', { cache: 'no-store' }),
+    ]);
+    if (!catalogueResponse.ok) throw new Error(`Catalogue indisponible (HTTP ${catalogueResponse.status}).`);
+    if (!settingsResponse.ok) throw new Error(`Paramètres boutique indisponibles (HTTP ${settingsResponse.status}).`);
+    const [catalogue, rawSettings] = await Promise.all([catalogueResponse.json(), settingsResponse.json()]);
+    products = normalizeProducts(catalogue);
+    const settings = normalizeStoreSettings(rawSettings);
+    WA = settings.whatsappNumber;
+    FREE_DELIVERY_THRESHOLD = settings.freeDeliveryThreshold;
+    deliveryZones = settings.deliveryZones;
     initializePage();
   } catch (error) {
-    console.error('Impossible de charger le catalogue Najma Shop.', error);
+    console.error('Impossible de charger les données de la boutique Najma Shop.', error);
     showCatalogueError();
   }
 });

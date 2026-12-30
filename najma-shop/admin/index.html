@@ -17,11 +17,29 @@
         <span>GESTION DE LA BOUTIQUE</span>
         <strong>Votre catalogue, simplement.</strong>
         <p>Ouvrez « Gérer les produits » pour modifier une fiche, ajouter un article ou changer son stock.</p>
+        <button class="admin-guide-trigger" id="admin-guide-open" type="button">Guide d’utilisation <span aria-hidden="true">→</span></button>
       </div>
       <a class="admin-store-link" href="/boutique.html">Voir la boutique <span aria-hidden="true">↗</span></a>
     </header>
     <div id="nc-root"></div>
+    <div class="admin-guide-overlay" id="admin-guide" hidden>
+      <section class="admin-guide-dialog" role="dialog" aria-modal="true" aria-labelledby="admin-guide-title">
+        <button class="admin-guide-close" id="admin-guide-close" type="button" aria-label="Fermer le guide">×</button>
+        <span class="admin-guide-kicker">Guide rapide</span>
+        <h2 id="admin-guide-title">Gérer la boutique sans toucher au code</h2>
+        <p>Connecte-toi avec ton compte GitHub autorisé, puis suis ces étapes :</p>
+        <ol class="admin-guide-steps">
+          <li><strong>Ouvre le catalogue</strong><span>Clique sur « Gérer les produits ». Chaque ligne représente un article; ouvre-la pour modifier ses informations.</span></li>
+          <li><strong>Ajoute ou modifie un produit</strong><span>Utilise « + » pour ajouter. Le nom, la catégorie et la photo sont requis; le prix se règle dans la fiche. L’identifiant peut rester vide.</span></li>
+          <li><strong>Gère le stock et les paramètres</strong><span>Décoche « En stock » pour afficher la rupture, ou supprime avec la corbeille. Dans « Paramètres boutique », modifie WhatsApp, le seuil gratuit et les zones/tarifs.</span></li>
+          <li><strong>Publie les changements</strong><span>Clique sur « Publish ». GitHub enregistre les données et Netlify redéploie la boutique; attends la fin du déploiement avant de vérifier.</span></li>
+        </ol>
+        <p class="admin-guide-warning">Si la connexion ou la publication échoue, vérifie que l’authentification GitHub est configurée et que ton compte peut écrire dans <strong>Chakawa/Najma_Shop</strong>.</p>
+        <button class="admin-guide-done" id="admin-guide-done" type="button">Compris, accéder à l’administration</button>
+      </section>
+    </div>
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <script src="/admin/admin.js"></script>
   </body>
 </html>

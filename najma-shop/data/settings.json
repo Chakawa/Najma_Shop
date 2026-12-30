@@ -1,0 +1,69 @@
+{
+  "whatsappNumber": "2250759387700",
+  "freeDeliveryThreshold": 25000,
+  "deliveryZones": [
+    {
+      "id": "cocody",
+      "name": "Abidjan – Cocody",
+      "price": 1000,
+      "delay": "Le jour même",
+      "freeEligible": true
+    },
+    {
+      "id": "plateau",
+      "name": "Abidjan – Plateau",
+      "price": 1000,
+      "delay": "Le jour même",
+      "freeEligible": true
+    },
+    {
+      "id": "marcory",
+      "name": "Abidjan – Marcory / Treichville / Koumassi",
+      "price": 1000,
+      "delay": "Le jour même",
+      "freeEligible": true
+    },
+    {
+      "id": "yopougon",
+      "name": "Abidjan – Yopougon",
+      "price": 1500,
+      "delay": "Le jour même",
+      "freeEligible": true
+    },
+    {
+      "id": "abobo",
+      "name": "Abidjan – Abobo / Adjamé",
+      "price": 1500,
+      "delay": "Le jour même",
+      "freeEligible": true
+    },
+    {
+      "id": "port-bouet",
+      "name": "Abidjan – Port-Bouët",
+      "price": 1500,
+      "delay": "24 h",
+      "freeEligible": true
+    },
+    {
+      "id": "bingerville",
+      "name": "Bingerville / Anyama",
+      "price": 2000,
+      "delay": "24 h",
+      "freeEligible": true
+    },
+    {
+      "id": "interior",
+      "name": "Intérieur du pays (expédition)",
+      "price": 3500,
+      "delay": "2 à 4 jours",
+      "freeEligible": false
+    },
+    {
+      "id": "pickup",
+      "name": "Retrait en boutique",
+      "price": 0,
+      "delay": "Sur rendez-vous",
+      "freeEligible": true
+    }
+  ]
+}
