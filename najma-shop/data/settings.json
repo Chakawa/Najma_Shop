@@ -64,6 +64,13 @@
       "price": 0,
       "delay": "Sur rendez-vous",
       "freeEligible": true
+    },
+    {
+      "id": "nouvelle-zone-1798668962975",
+      "name": "Abidjan - N'dotré",
+      "price": 1500,
+      "delay": "24 h",
+      "freeEligible": true
     }
   ]
 }
