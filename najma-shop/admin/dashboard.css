@@ -166,7 +166,7 @@ a { color: inherit; text-decoration: none; }
 .guide-dialog li::before { position: absolute; top: 12px; left: 13px; display: grid; width: 23px; height: 23px; place-items: center; border-radius: 50%; background: var(--rose-pale); color: var(--rose-dark); content: counter(guide); font-size: 11px; font-weight: 800; }
 .guide-dialog li strong { font-size: 12px; }
 .guide-dialog li span { color: var(--muted); font-size: 11px; line-height: 1.55; }
-.toast { position: fixed; z-index: 20; right: 22px; bottom: 22px; max-width: min(420px, calc(100% - 32px)); padding: 13px 17px; transform: translateY(18px); border-radius: 12px; background: #302326; box-shadow: var(--shadow); color: #fff; font-size: 12px; line-height: 1.5; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.toast { position: fixed; z-index: 20; left: 22px; bottom: 88px; max-width: min(420px, calc(100% - 44px)); padding: 13px 17px; transform: translateY(18px); border-radius: 12px; background: #302326; box-shadow: var(--shadow); color: #fff; font-size: 12px; line-height: 1.5; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
 .toast.is-visible { transform: translateY(0); opacity: 1; }
 .toast.is-error { background: #8c3042; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
@@ -181,6 +181,7 @@ a { color: inherit; text-decoration: none; }
   .login-content { padding: 30px 24px 35px; }
   .dashboard-welcome { align-items: flex-start; flex-direction: column; }
   .account-tools { width: 100%; justify-content: space-between; }
+  .toast { left: 14px; bottom: 84px; max-width: calc(100% - 28px); }
   .stats-grid { gap: 8px; }
   .stat-card { padding: 13px 11px; }
   .stat-card > span { font-size: 10px; }

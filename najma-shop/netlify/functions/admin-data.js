@@ -86,13 +86,26 @@ async function githubRequest(path, options = {}, allowMissing = false) {
   }
   if (!responseFromGitHub.ok) {
     const status = responseFromGitHub.status;
-    if (status === 401 || status === 403) {
-      throw new Error('GitHub a refusé l’accès. Vérifie le jeton et ses droits sur le dépôt.');
+    const githubMessage = String(result.message || '').toLowerCase();
+    if (status === 401) {
+      throw new Error('Le GITHUB_TOKEN est invalide, expiré ou révoqué. Remplace-le dans les variables Netlify puis redéploie.');
+    }
+    if (status === 403 && githubMessage.includes('rate limit')) {
+      throw new Error('La limite de requêtes GitHub est atteinte. Attends quelques minutes puis réessaie.');
+    }
+    if ((status === 403 || status === 422) && githubMessage.includes('protected branch')) {
+      throw new Error('GitHub bloque la mise à jour car la branche est protégée. Autorise ce jeton à mettre à jour main ou ajuste la règle de protection.');
+    }
+    if (status === 403) {
+      const isWrite = options.method && options.method !== 'GET';
+      const access = isWrite ? 'l’écriture' : 'la lecture';
+      const requiredAccess = isWrite ? 'Contents: Read and write' : 'Contents: Read';
+      throw new Error(`GitHub refuse ${access}. Vérifie que GITHUB_TOKEN est un jeton fine-grained actif, autorisé sur le dépôt configuré et doté du droit ${requiredAccess}.`);
     }
     if (status === 404 && allowMissing) return null;
     if (status === 404) throw new Error('Le dépôt, la branche ou un fichier de la boutique est introuvable.');
     if (status === 409 || status === 422) {
-      throw new Error('Le dépôt a changé pendant l’enregistrement. Recharge les données puis réessaie.');
+      throw new Error(`GitHub a refusé la mise à jour (${result.message || `HTTP ${status}`}). Vérifie les règles de la branche puis recharge les données.`);
     }
     throw new Error(`GitHub a répondu avec le code HTTP ${status}.`);
   }

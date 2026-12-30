@@ -51,6 +51,9 @@ function mockGitHub(t, mockOptions = {}) {
   global.fetch = async (url, options = {}) => {
     const parsedUrl = new URL(url);
     requests.push({ path: parsedUrl.pathname, method: options.method || 'GET', body: options.body });
+    if (mockOptions.forbiddenPath && parsedUrl.pathname.endsWith(mockOptions.forbiddenPath)) {
+      return jsonResponse({ message: 'Resource not accessible by personal access token' }, 403);
+    }
     if (parsedUrl.pathname.endsWith('/contents/najma-shop/data/products.json')) {
       return jsonResponse({
         encoding: 'base64',
@@ -149,6 +152,16 @@ test('publishes the product and settings in one GitHub branch update', async (t)
     'najma-shop/data/products.json',
     'najma-shop/data/settings.json',
   ]);
+});
+
+test('explains when GitHub blocks writes because the token lacks repository permission', async (t) => {
+  mockGitHub(t, { forbiddenPath: '/git/blobs' });
+  const result = await handler({
+    httpMethod: 'POST',
+    body: JSON.stringify({ products: products.products, settings, imageUpload: null }),
+  }, adminContext);
+  assert.equal(result.statusCode, 500);
+  assert.match(JSON.parse(result.body).error, /Contents: Read and write/);
 });
 
 test('stores an uploaded product image in the same commit', async (t) => {
