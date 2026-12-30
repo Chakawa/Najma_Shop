@@ -60,7 +60,7 @@
       "tag": "Indispensable",
       "image": "/assets/img/WhatsApp Image 2026-12-30 at 08.49.54 (8).jpeg",
       "desc": "Un modèle sobre rehaussé d’une boucle dorée. La pointure et la disponibilité sont à confirmer sur WhatsApp.",
-      "available": true
+      "available": false
     },
     {
       "id": "collection-voiles",
@@ -94,5 +94,6 @@
       "desc": "Une sélection de soins et masques visage. Les références et les informations figurant sur les produits sont à vérifier avant achat.",
       "available": true
     }
-  ]
+  ],
+  "migratedIds": false
 }
