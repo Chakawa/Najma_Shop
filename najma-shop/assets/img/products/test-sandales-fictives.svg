@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Visuel de test : sandales dorées</title>
+  <desc id="desc">Illustration originale de sandales dorées pour tester l'ajout de produits.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff5ec"/>
+      <stop offset="1" stop-color="#f1dfd2"/>
+    </linearGradient>
+    <linearGradient id="sole" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d5aa73"/>
+      <stop offset=".5" stop-color="#b77b49"/>
+      <stop offset="1" stop-color="#8f5639"/>
+    </linearGradient>
+    <linearGradient id="strap" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f7dfad"/>
+      <stop offset="1" stop-color="#bd8a4c"/>
+    </linearGradient>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.7">
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#714c37" flood-opacity=".2"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" rx="38" fill="url(#bg)"/>
+  <circle cx="640" cy="175" r="120" fill="#fff" opacity=".54"/>
+  <circle cx="145" cy="750" r="145" fill="#fff" opacity=".34"/>
+  <g filter="url(#shadow)" transform="rotate(-13 400 500)">
+    <path d="M283 190c-43 113-83 274-93 440-8 128 11 189 68 200 59 11 97-40 117-174 25-164 15-330-4-455-14-90-58-104-88-11Z" fill="url(#sole)"/>
+    <path d="M293 229c-20 89-42 202-48 322 45-46 93-57 145-35 4-124-3-237-18-313-14-70-61-65-79 26Z" fill="url(#strap)"/>
+    <path d="M293 229c-14 86 0 167 49 240 23-38 39-77 48-117" fill="none" stroke="#fff1d2" stroke-linecap="round" stroke-width="19"/>
+    <path d="M500 275c-47 115-87 274-97 440-8 128 11 189 68 200 59 11 97-40 117-174 25-164 15-330-4-455-14-90-58-104-84-11Z" fill="url(#sole)"/>
+    <path d="M508 312c-21 91-43 204-49 323 45-46 94-57 145-35 4-124-3-237-18-313-14-70-61-65-78 25Z" fill="url(#strap)"/>
+    <path d="M508 312c-14 86 0 167 49 240 23-38 39-77 48-117" fill="none" stroke="#fff1d2" stroke-linecap="round" stroke-width="19"/>
+    <circle cx="544" cy="435" r="22" fill="#d7a64e"/>
+    <circle cx="544" cy="435" r="10" fill="#fff0c8"/>
+  </g>
+  <rect x="44" y="846" width="712" height="112" rx="24" fill="#fff" opacity=".88"/>
+  <text x="78" y="890" fill="#a16b3f" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="4">VISUEL DE TEST</text>
+  <text x="78" y="929" fill="#352b25" font-family="Arial,sans-serif" font-size="29" font-weight="700">Sandales dorées</text>
+</svg>

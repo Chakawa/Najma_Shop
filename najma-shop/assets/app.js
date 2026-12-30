@@ -125,7 +125,7 @@ function productCard(product) {
   const id = escapeHtml(product.id);
   const name = escapeHtml(product.name);
   const action = !product.available
-    ? '<span class="quick-add unavailable-action" aria-label="Produit indisponible">Indisponible</span>'
+    ? '<span class="quick-add unavailable-action" aria-label="Produit en rupture de stock">Rupture de stock</span>'
     : product.price === null
       ? `<a class="quick-add" href="${whatsappProductLink(product)}" target="_blank" rel="noopener">Demander le prix</a>`
       : `<button class="quick-add" onclick="addCart('${id}')">+ Ajouter</button>`;
@@ -134,7 +134,7 @@ function productCard(product) {
       <a href="produit.html?id=${encodeURIComponent(product.id)}" aria-label="Voir ${name}">
         <div class="product-photo">
           <img src="${escapeHtml(product.image)}" alt="${name}" loading="lazy">
-          <span class="tag">${escapeHtml(product.available ? product.tag : 'Indisponible')}</span>
+          <span class="tag">${escapeHtml(product.available ? product.tag : 'Rupture de stock')}</span>
         </div>
       </a>
       <div class="product-info">
@@ -209,7 +209,7 @@ function renderProduct() {
         <button onclick="changeQty(1)" aria-label="Augmenter la quantité">+</button>
       </div>` : ''}
       ${!product.available
-    ? '<p class="unavailable-message">Ce produit n’est actuellement plus disponible.</p>'
+    ? '<p class="unavailable-message">Ce produit est actuellement en rupture de stock.</p>'
     : product.price === null
       ? ''
       : `<button class="btn btn-rose" onclick="addCart('${escapeHtml(product.id)}', Number(document.getElementById('qty').textContent))">Ajouter au panier</button>`}
@@ -671,6 +671,12 @@ function initializePage() {
   });
   const currentPage = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.navlinks a').forEach((link) => {
+    if (link.getAttribute('href') === currentPage) {
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
+    }
+  });
+  document.querySelectorAll('.mobile-nav a').forEach((link) => {
     if (link.getAttribute('href') === currentPage) {
       link.classList.add('active');
       link.setAttribute('aria-current', 'page');

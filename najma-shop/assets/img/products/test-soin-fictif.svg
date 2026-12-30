@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Visuel de test : soin visage</title>
+  <desc id="desc">Illustration originale d'un flacon de soin visage pour tester l'ajout de produits.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff5f1"/>
+      <stop offset="1" stop-color="#f2e3e1"/>
+    </linearGradient>
+    <linearGradient id="bottle" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f8e6d6"/>
+      <stop offset=".55" stop-color="#e7c2ac"/>
+      <stop offset="1" stop-color="#c88f7a"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#d2ad71"/>
+      <stop offset=".5" stop-color="#f1d8a4"/>
+      <stop offset="1" stop-color="#b8864e"/>
+    </linearGradient>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.7">
+      <feDropShadow dx="0" dy="22" stdDeviation="22" flood-color="#795b55" flood-opacity=".2"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" rx="38" fill="url(#bg)"/>
+  <circle cx="625" cy="195" r="130" fill="#fff" opacity=".52"/>
+  <path d="M90 690c102-102 183-102 243 0s140 102 237 0 141-99 198 0v180H90Z" fill="#fff" opacity=".36"/>
+  <g filter="url(#shadow)">
+    <rect x="290" y="267" width="220" height="70" rx="20" fill="#b68e7d"/>
+    <rect x="315" y="190" width="170" height="90" rx="18" fill="url(#cap)"/>
+    <rect x="255" y="322" width="290" height="420" rx="74" fill="url(#bottle)"/>
+    <path d="M289 393c0-22 18-40 40-40h26v347h-26c-22 0-40-18-40-40Z" fill="#fff" opacity=".26"/>
+    <rect x="289" y="465" width="222" height="174" rx="24" fill="#fff9f5" opacity=".92"/>
+    <path d="M400 500c-22 29-36 45-36 67a36 36 0 0 0 72 0c0-22-14-38-36-67Z" fill="#d58c8a"/>
+    <text x="400" y="588" fill="#604a47" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3" text-anchor="middle">SOIN VISAGE</text>
+    <text x="400" y="616" fill="#997c74" font-family="Arial,sans-serif" font-size="13" letter-spacing="2" text-anchor="middle">DOUCEUR · 30 ML</text>
+  </g>
+  <rect x="44" y="846" width="712" height="112" rx="24" fill="#fff" opacity=".88"/>
+  <text x="78" y="890" fill="#a66c70" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="4">VISUEL DE TEST</text>
+  <text x="78" y="929" fill="#352b2b" font-family="Arial,sans-serif" font-size="29" font-weight="700">Soin douceur</text>
+</svg>

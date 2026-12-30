@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Visuel de test : hijab violet</title>
+  <desc id="desc">Illustration originale d'un hijab violet pour tester l'ajout de produits.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f8efff"/>
+      <stop offset="1" stop-color="#eadcff"/>
+    </linearGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#b99ae9"/>
+      <stop offset=".52" stop-color="#8056c2"/>
+      <stop offset="1" stop-color="#57358e"/>
+    </linearGradient>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.7">
+      <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#60438a" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" rx="38" fill="url(#bg)"/>
+  <circle cx="640" cy="170" r="115" fill="#fff" opacity=".48"/>
+  <circle cx="130" cy="770" r="155" fill="#fff" opacity=".28"/>
+  <path d="M94 0h612c-39 98-92 150-162 176-45 17-92 27-144 27s-99-10-144-27C186 150 133 98 94 0Z" fill="#fff" opacity=".28"/>
+  <g filter="url(#shadow)">
+    <path d="M400 206c-101 0-177 76-177 176 0 77 48 129 111 164-61 90-91 207-105 360h343c-14-153-44-270-105-360 63-35 111-87 111-164 0-100-76-176-178-176Z" fill="url(#cloth)"/>
+    <path d="M400 214c-61 0-109 55-109 124 0 89 47 157 109 207 62-50 109-118 109-207 0-69-48-124-109-124Z" fill="#f3d9c2"/>
+    <path d="M288 352c12 90 60 163 134 222-55 59-93 148-109 332h-84c14-153 44-270 105-360-63-35-111-87-111-164 0-47 15-88 42-119 5 29 13 59 23 89Z" fill="#c6a9f1" opacity=".76"/>
+    <path d="M513 351c-11 91-60 164-134 223 55 59 93 148 109 332h84c-14-153-44-270-105-360 63-35 111-87 111-164 0-47-15-88-42-119-5 29-13 59-23 88Z" fill="#634197" opacity=".63"/>
+    <path d="M286 504c59 55 126 86 205 92" fill="none" stroke="#e1d0ff" stroke-linecap="round" stroke-width="12" opacity=".55"/>
+    <path d="M268 569c53 42 110 67 172 80" fill="none" stroke="#e1d0ff" stroke-linecap="round" stroke-width="9" opacity=".4"/>
+  </g>
+  <rect x="44" y="846" width="712" height="112" rx="24" fill="#fff" opacity=".86"/>
+  <text x="78" y="890" fill="#8056c2" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="4">VISUEL DE TEST</text>
+  <text x="78" y="929" fill="#352747" font-family="Arial,sans-serif" font-size="29" font-weight="700">Hijab violet</text>
+</svg>

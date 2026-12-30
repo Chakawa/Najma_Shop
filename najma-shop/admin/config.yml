@@ -20,6 +20,7 @@ collections:
             widget: "list"
             label_singular: "Produit"
             summary: "{{fields.name}} — {{fields.category}}"
+            hint: "Utilisez le bouton + pour ajouter un produit. Décochez En stock pour signaler une rupture; utilisez l’icône Supprimer pour retirer un produit du catalogue."
             fields:
               - label: "Nom du produit"
                 name: "name"
@@ -57,7 +58,8 @@ collections:
                 name: "desc"
                 widget: "text"
                 required: false
-              - label: "Disponible à la vente"
+              - label: "En stock — disponible à la vente"
                 name: "available"
                 widget: "boolean"
                 default: true
+                hint: "Décochez pour afficher « Rupture de stock » et empêcher la commande. Pour retirer définitivement l’article, utilisez l’icône Supprimer dans la liste des produits."
