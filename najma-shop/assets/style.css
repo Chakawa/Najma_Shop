@@ -1145,3 +1145,29 @@ html[data-theme="dark"] .advisor-action-primary:hover { border-color: #6040b0; b
   .welcome-progress span { transition: none; }
   .najma-whatsapp-float:hover { transform: none; }
 }
+
+.new-year-fall {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.new-year-fall span {
+  position: absolute;
+  top: -24px;
+  opacity: .58;
+  text-shadow: 0 0 8px currentColor;
+  animation: new-year-fall linear infinite;
+  will-change: transform;
+}
+
+@keyframes new-year-fall {
+  from { transform: translate3d(0, -4vh, 0) rotate(0deg); }
+  to { transform: translate3d(5vw, 110vh, 0) rotate(280deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-year-fall { display: none; }
+}

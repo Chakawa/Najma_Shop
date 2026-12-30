@@ -124,6 +124,30 @@ function initializeFloatingWhatsApp() {
   document.body.append(link);
 }
 
+function initializeNewYearCelebration() {
+  const date = new Date();
+  const isYearEnd = (date.getMonth() === 11 && date.getDate() >= 26)
+    || (date.getMonth() === 0 && date.getDate() <= 6);
+  if (!isYearEnd || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const celebration = document.createElement('div');
+  celebration.className = 'new-year-fall';
+  celebration.setAttribute('aria-hidden', 'true');
+  const decorations = ['✦', '✧', '•', '❋'];
+  const colors = ['#c18a48', '#bd5260', '#e3b86e', '#e88f9a'];
+  for (let index = 0; index < 22; index += 1) {
+    const piece = document.createElement('span');
+    piece.textContent = decorations[index % decorations.length];
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.color = colors[index % colors.length];
+    piece.style.animationDelay = `${-(Math.random() * 18)}s`;
+    piece.style.animationDuration = `${14 + Math.random() * 12}s`;
+    piece.style.fontSize = `${9 + Math.random() * 9}px`;
+    celebration.append(piece);
+  }
+  document.body.append(celebration);
+}
+
 function initializeWelcomeGuide() {
   if (document.getElementById('najma-welcome-overlay')) return;
   const overlay = document.createElement('div');
@@ -855,6 +879,7 @@ function showCatalogueError() {
 
 function initializePage() {
   personalizeBranding();
+  initializeNewYearCelebration();
   initializeFloatingWhatsApp();
   initializeWelcomeGuide();
   setupThemeToggle();

@@ -4,42 +4,145 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#742f46">
     <title>Administration | Najma Shop</title>
-    <link rel="stylesheet" href="/admin/admin.css">
+    <link rel="stylesheet" href="/admin/dashboard.css">
   </head>
   <body>
-    <header class="najma-admin-header">
-      <a class="admin-brand" href="/" aria-label="Retour à Najma Shop">
+    <header class="dashboard-header">
+      <a class="dashboard-brand" href="/" aria-label="Retour à Najma Shop">
         <img src="/assets/img/najmashop_logo.png" alt="">
-        <span><strong>Najma Shop</strong><small>ESPACE ADMIN</small></span>
+        <span><strong>Najma Shop</strong><small>ESPACE DE GESTION</small></span>
       </a>
-      <div class="admin-welcome">
-        <span>GESTION DE LA BOUTIQUE</span>
-        <strong>Votre catalogue, simplement.</strong>
-        <p>Ouvrez « Gérer les produits » pour modifier une fiche, ajouter un article ou changer son stock.</p>
-        <button class="admin-guide-trigger" id="admin-guide-open" type="button">Guide d’utilisation <span aria-hidden="true">→</span></button>
-      </div>
-      <a class="admin-store-link" href="/boutique.html">Voir la boutique <span aria-hidden="true">↗</span></a>
+      <a class="store-link" href="/boutique.html">Voir la boutique <span aria-hidden="true">↗</span></a>
     </header>
-    <div id="nc-root"></div>
-    <div class="admin-guide-overlay" id="admin-guide" hidden>
-      <section class="admin-guide-dialog" role="dialog" aria-modal="true" aria-labelledby="admin-guide-title">
-        <button class="admin-guide-close" id="admin-guide-close" type="button" aria-label="Fermer le guide">×</button>
-        <span class="admin-guide-kicker">Guide rapide</span>
-        <h2 id="admin-guide-title">Gérer la boutique sans toucher au code</h2>
-        <p>Connecte-toi avec ton compte GitHub autorisé, puis suis ces étapes :</p>
-        <ol class="admin-guide-steps">
-          <li><strong>Ouvre le catalogue</strong><span>Clique sur « Gérer les produits ». Chaque ligne représente un article; ouvre-la pour modifier ses informations.</span></li>
-          <li><strong>Ajoute ou modifie un produit</strong><span>Utilise « + » pour ajouter. Le nom, la catégorie et la photo sont requis; le prix se règle dans la fiche. L’identifiant peut rester vide.</span></li>
-          <li><strong>Gère le stock et les paramètres</strong><span>Décoche « En stock » pour afficher la rupture, ou supprime avec la corbeille. Dans « Paramètres boutique », modifie WhatsApp, le seuil gratuit et les zones/tarifs.</span></li>
-          <li><strong>Publie les changements</strong><span>Clique sur « Publish ». GitHub enregistre les données et Netlify redéploie la boutique; attends la fin du déploiement avant de vérifier.</span></li>
-        </ol>
-        <p class="admin-guide-warning">Si la connexion ou la publication échoue, vérifie que l’authentification GitHub est configurée et que ton compte peut écrire dans <strong>Chakawa/Najma_Shop</strong>.</p>
-        <button class="admin-guide-done" id="admin-guide-done" type="button">Compris, accéder à l’administration</button>
+
+    <main class="dashboard-main">
+      <section class="login-panel" id="login-panel">
+        <div class="login-art" aria-hidden="true"><span>✦</span><span>Najma</span></div>
+        <div class="login-content">
+          <p class="eyebrow">GESTION DE LA BOUTIQUE</p>
+          <h1>Tout Najma Shop,<br><em>à portée de main.</em></h1>
+          <p class="login-copy">Gère tes produits, tes stocks, tes tarifs et tes coordonnées depuis un seul espace sécurisé.</p>
+          <button class="button button-primary" id="login-button" type="button">Se connecter en sécurité <span aria-hidden="true">→</span></button>
+          <button class="button button-quiet" id="login-logout-button" type="button" hidden>Se déconnecter</button>
+          <p class="login-status" id="login-status" role="status">Connecte-toi avec le compte administrateur autorisé.</p>
+        </div>
       </section>
-    </div>
+
+      <section class="dashboard" id="dashboard" hidden>
+        <div class="dashboard-welcome">
+          <div>
+            <p class="eyebrow">TON ESPACE DE GESTION</p>
+            <h1>Salam, <span id="admin-name">Najma</span> <span aria-hidden="true">✦</span></h1>
+            <p>Les changements publiés sont enregistrés dans GitHub puis mis en ligne par Netlify.</p>
+          </div>
+          <div class="account-tools">
+            <span class="account-email" id="admin-email"></span>
+            <button class="button button-quiet" id="dashboard-guide-button" type="button">Guide d’utilisation</button>
+            <button class="button button-quiet" id="logout-button" type="button">Déconnexion</button>
+          </div>
+        </div>
+
+        <div class="stats-grid" aria-label="Résumé du catalogue">
+          <article class="stat-card"><span>Produits au catalogue</span><strong id="stat-products">—</strong><small>Toutes catégories</small></article>
+          <article class="stat-card"><span>Disponibles</span><strong id="stat-available">—</strong><small>En vente actuellement</small></article>
+          <article class="stat-card"><span>À réapprovisionner</span><strong id="stat-unavailable">—</strong><small>En rupture de stock</small></article>
+        </div>
+
+        <nav class="dashboard-tabs" aria-label="Sections d’administration">
+          <button class="dashboard-tab is-active" data-tab="products" type="button"><span aria-hidden="true">▦</span> Produits</button>
+          <button class="dashboard-tab" data-tab="settings" type="button"><span aria-hidden="true">⚙</span> Boutique & livraison</button>
+        </nav>
+
+        <section class="dashboard-panel" id="products-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">CATALOGUE</p><h2>Tes produits</h2><p>Ajoute une pièce, mets son stock à jour ou ajuste son prix.</p></div>
+            <button class="button button-primary" id="add-product-button" type="button"><span aria-hidden="true">＋</span> Ajouter un produit</button>
+          </div>
+          <div class="product-toolbar">
+            <label class="search-control"><span aria-hidden="true">⌕</span><input id="product-search" type="search" placeholder="Rechercher un produit…" aria-label="Rechercher un produit"></label>
+            <label class="filter-control"><span class="visually-hidden">Filtrer les produits</span><select id="product-filter">
+              <option value="all">Toutes les catégories</option>
+              <option value="Hijabs">Hijabs</option>
+              <option value="Voiles">Voiles</option>
+              <option value="Sandales">Sandales</option>
+              <option value="Soins visage">Soins visage</option>
+              <option value="unavailable">En rupture</option>
+            </select></label>
+          </div>
+          <div class="product-grid" id="product-grid" aria-live="polite"></div>
+          <div class="empty-state" id="empty-products" hidden><span aria-hidden="true">✧</span><h3>Aucun produit ici</h3><p>Change le filtre ou ajoute ton premier produit.</p></div>
+        </section>
+
+        <section class="dashboard-panel" id="settings-panel" hidden>
+          <div class="panel-heading">
+            <div><p class="eyebrow">INFORMATIONS DE LA BOUTIQUE</p><h2>Contact & livraison</h2><p>Ces réglages sont utilisés directement par les liens WhatsApp, le panier et la page Livraison.</p></div>
+          </div>
+          <form id="settings-form" class="settings-form">
+            <div class="settings-fields">
+              <label class="field-label">Numéro WhatsApp international
+                <input id="settings-whatsapp" inputmode="tel" autocomplete="tel" placeholder="2250759387700" required>
+                <small>Indicatif du pays suivi du numéro, par exemple 2250759387700.</small>
+              </label>
+              <label class="field-label">Seuil de livraison offerte (FCFA)
+                <input id="settings-threshold" type="number" min="0" step="1" required>
+                <small>Choisis 0 si la livraison est offerte sans condition dans les zones éligibles.</small>
+              </label>
+            </div>
+            <div class="zone-heading"><div><h3>Zones, tarifs et délais</h3><p>Une zone peut être ajoutée, modifiée ou retirée ici.</p></div><button class="button button-secondary" id="add-zone-button" type="button">＋ Ajouter une zone</button></div>
+            <div class="zone-list" id="zone-list"></div>
+            <div class="form-actions"><span class="form-note">Enregistrer déclenche une publication sur le site.</span><button class="button button-primary" type="submit">Enregistrer les paramètres <span aria-hidden="true">→</span></button></div>
+          </form>
+        </section>
+
+        <p class="deploy-note"><span aria-hidden="true">◷</span> Après publication, laisse Netlify terminer le déploiement, puis actualise la boutique pour voir les changements.</p>
+      </section>
+    </main>
+
+    <dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-title">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">GUIDE RAPIDE</p><h2 id="guide-title">Gérer Najma Shop</h2></div>
+        <button class="dialog-close" id="close-guide" type="button" aria-label="Fermer le guide">×</button>
+      </div>
+      <ol>
+        <li><strong>Ajouter ou modifier</strong><span>Dans « Produits », ajoute une fiche ou utilise « Modifier ». Renseigne une photo, la catégorie et le prix; laisse le prix vide pour afficher « Prix sur demande ».</span></li>
+        <li><strong>Gérer le stock</strong><span>Utilise « Mettre en rupture » ou « Remettre en stock » sur une fiche. La corbeille supprime le produit du catalogue.</span></li>
+        <li><strong>Régler la boutique</strong><span>Dans « Boutique & livraison », change le contact WhatsApp, le seuil gratuit et les zones, tarifs ou délais.</span></li>
+        <li><strong>Publier</strong><span>Chaque enregistrement est commité sur GitHub puis redéployé par Netlify. Attends que le déploiement se termine avant de vérifier le site.</span></li>
+      </ol>
+      <button class="button button-primary" id="guide-done" type="button">C’est compris</button>
+    </dialog>
+
+    <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+      <form id="product-form" novalidate>
+        <div class="dialog-heading">
+          <div><p class="eyebrow">FICHE PRODUIT</p><h2 id="product-dialog-title">Ajouter un produit</h2></div>
+          <button class="dialog-close" id="close-product-dialog" type="button" aria-label="Fermer">×</button>
+        </div>
+        <input id="product-id" type="hidden">
+        <div class="form-grid">
+          <label class="field-label field-span">Nom du produit<input id="product-name" maxlength="120" required></label>
+          <label class="field-label">Catégorie<select id="product-category" required>
+            <option value="Hijabs">Hijabs</option><option value="Voiles">Voiles</option><option value="Sandales">Sandales</option><option value="Soins visage">Soins visage</option>
+          </select></label>
+          <label class="field-label">Prix (FCFA)<input id="product-price" type="number" min="0" step="1" placeholder="Vide = prix sur demande"></label>
+          <label class="field-label">Préfixe facultatif<input id="product-prefix" maxlength="40" placeholder="Ex. Dès"></label>
+          <label class="field-label">Étiquette<input id="product-tag" maxlength="60" placeholder="Ex. Nouvelle collection"></label>
+          <label class="field-label field-span">Description<textarea id="product-description" rows="3" maxlength="2000"></textarea></label>
+          <label class="field-label field-span">Photo du produit<input id="product-image" type="file" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG ou WebP, maximum 3 Mo. Une photo est obligatoire pour un nouvel article.</small></label>
+          <div class="image-preview" id="image-preview" hidden><img id="image-preview-img" alt=""><span id="image-preview-name"></span></div>
+          <label class="availability-switch field-span"><input id="product-available" type="checkbox" checked><span><strong>Disponible à la vente</strong><small>Décoche pour afficher « Rupture de stock » sur le site.</small></span></label>
+        </div>
+        <div class="form-actions">
+          <button class="button button-quiet" id="cancel-product" type="button">Annuler</button>
+          <button class="button button-primary" id="save-product" type="submit">Enregistrer le produit <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="admin-toast" role="status" aria-live="polite"></div>
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
-    <script src="/admin/admin.js"></script>
+    <script src="/admin/dashboard.js"></script>
   </body>
 </html>

@@ -1,28 +1,27 @@
 NAJMA SHOP — BOUTIQUE EN LIGNE
 
-Pages : index.html, boutique.html, produit.html, panier.html, apropos.html, contact.html et livraison.html.
-Catalogue administrable : data/products.json.
-Panneau d'administration : /admin/ (Netlify CMS / Decap CMS).
-Les visiteurs voient un guide d'accueil à leur première visite; ils peuvent le revoir depuis « Parler avec Najma ». L’administration propose également un guide d’utilisation.
+Pages publiques : index.html, boutique.html, produit.html, panier.html, apropos.html, contact.html et livraison.html.
+Catalogue : data/products.json.
+Paramètres de contact et livraison : data/settings.json.
+Administration personnalisée : /admin/.
 
 ADMINISTRATION ET MISE EN LIGNE
-Le panneau se trouve sur /admin/ et utilise le backend GitHub pour Chakawa/Najma_Shop, branche main.
-1. Vérifie que le site Netlify est connecté au dépôt GitHub Chakawa/Najma_Shop et qu’il publie la branche main.
-2. Configure le fournisseur OAuth GitHub utilisé par Decap CMS. Chaque administrateur doit avoir un compte GitHub autorisé à écrire dans le dépôt.
-3. Ouvre https://TON-SITE.netlify.app/admin/ et connecte-toi avec le compte GitHub autorisé.
-4. Ouvre « Gérer les produits » pour afficher les fiches du catalogue. Utilise « + » pour en ajouter; renseigne le nom, la catégorie, le prix en FCFA et la photo. Le montant affiché est calculé automatiquement; le préfixe facultatif sert seulement à ajouter « Dès » ou « À partir de ». Tu peux choisir un visuel de test dans assets/img/products/.
-5. Pour marquer un produit en rupture, ouvre sa fiche et décoche « Disponible à la vente ». Pour supprimer un article, utilise l'icône Supprimer.
-6. Dans « Paramètres boutique », tu peux modifier le numéro WhatsApp, le seuil de livraison offerte, les zones, tarifs et délais.
-7. Clique sur « Publish » pour enregistrer les changements et déclencher leur déploiement.
+Le tableau de bord utilise Netlify Identity pour l’authentification et une Netlify Function pour enregistrer les changements sur GitHub. Les jetons restent côté serveur; aucun secret GitHub ne doit être ajouté au navigateur ou partagé dans un message.
 
-Les nouveaux fichiers photo ajoutés depuis le panneau sont enregistrés dans assets/img/products/. Les trois visuels nommés « test-…-fictif.svg » sont des images fictives de démonstration; retire les articles de test après vérification. Les produits actuels sont chargés depuis data/products.json.
+Configuration requise dans Netlify :
+1. Connecte le site au dépôt GitHub Chakawa/Najma_Shop et à la branche main.
+2. Active Netlify Identity, puis configure GitHub comme fournisseur de connexion externe. Ajoute chaque administrateur comme utilisateur Netlify Identity.
+3. Crée un jeton GitHub fine-grained limité au dépôt Chakawa/Najma_Shop, avec uniquement le droit Contents: Read and write. Enregistre-le comme variable secrète GITHUB_TOKEN dans les variables d’environnement Netlify, avec la portée Functions.
+4. Configure aussi les variables GITHUB_REPOSITORY=Chakawa/Najma_Shop, GITHUB_BRANCH=main et ADMIN_EMAILS=adresse-admin@example.com. Pour plusieurs administrateurs, sépare les adresses par des virgules. Utilise l’adresse associée au compte Netlify Identity.
+5. Redéploie le site après avoir ajouté les variables.
+6. Ouvre https://najma-shop.netlify.app/admin/ et connecte-toi avec une adresse présente dans ADMIN_EMAILS.
 
-Personnalisation du site :
-- Numéro WhatsApp, tarifs, zones, délais et seuil de livraison offerte : collection « Paramètres boutique » dans l’administration, enregistrée dans data/settings.json.
-- Mode sombre : bouton en haut de page, préférence conservée dans le navigateur.
-- Images du site et logo : assets/img/.
-- Couleurs et mise en page : assets/style.css.
+Le tableau de bord permet de créer, modifier et supprimer des produits, gérer le stock, les catégories, les prix et les photos JPEG/PNG/WebP (3 Mo maximum), ainsi que modifier le numéro WhatsApp et les zones/tarifs/délais de livraison. Chaque enregistrement crée un commit sur main; Netlify lance ensuite un nouveau déploiement. Attends la fin du déploiement puis actualise la boutique.
 
-Pour tester localement, lance le site avec un serveur web local depuis ce dossier : le catalogue est chargé avec fetch et ne peut pas être lu en ouvrant directement index.html (file://). L'administration nécessite le site publié sur Netlify avec l’authentification GitHub configurée.
+Les nouveaux fichiers photo sont enregistrés dans assets/img/products/. Les visuels nommés « test-…-fictif.svg » sont des images fictives de démonstration; retire les produits de test après vérification.
 
-Les prix et disponibilités doivent être vérifiés avant publication. WhatsApp ne permet pas à un lien wa.me de joindre automatiquement les fichiers image ; le message prérempli contient des liens vers les photos. Le site ne traite pas de paiement en ligne.
+Les guides visiteurs apparaissent à la première visite et peuvent être rouverts depuis « Parler avec Najma ». Une animation festive de petites étoiles/confettis tombe pendant les fêtes de fin d’année et se désactive si le visiteur a activé la réduction des animations de son appareil.
+
+WhatsApp ne permet pas à un lien wa.me de joindre automatiquement les fichiers image. Le message prérempli peut contenir un lien vers la photo. Le site ne traite pas de paiement en ligne.
+
+Pour tester localement, lance le site avec un serveur web depuis ce dossier. Le catalogue et les paramètres sont chargés avec fetch; l’administration nécessite un déploiement Netlify avec Identity, la fonction et les variables secrètes configurées.
