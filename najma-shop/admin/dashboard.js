@@ -455,5 +455,5 @@
     storeData = null;
     showLogin('Tu es déconnecté de l’administration.');
   });
-  identity.init();
+  identity.init({ logo: false });
 })();
