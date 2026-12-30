@@ -2,11 +2,19 @@
   "products": [
     {
       "available": true,
-      "name": "Hijab Rouge",
+      "name": "Hijab Noire",
       "category": "Hijabs",
       "price": 8000,
       "image": "/assets/img/products/hijab_rouge.jpg",
       "desc": "Hijab rouge de qualité pour mettre ta beauté et ta pudeur en valeur"
+    },
+    {
+      "available": true,
+      "name": "Hijab Rouge",
+      "category": "Hijabs",
+      "price": 8000,
+      "desc": "Hijab rouge de qualité pour mettre ta beauté et ta pudeur en valeur",
+      "image": "/assets/img/products/hijab_rouge.jpg"
     }
   ]
 }
