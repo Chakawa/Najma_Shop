@@ -629,12 +629,13 @@ function normalizeProducts(catalogue) {
     if (price !== null && (!Number.isFinite(price) || price < 0)) {
       throw new Error(`Le prix du produit « ${entry.name} » n’est pas valide.`);
     }
+    const pricePrefix = typeof entry.pricePrefix === 'string' ? entry.pricePrefix.trim() : '';
     return {
       id,
       name: entry.name.trim(),
       category: entry.category.trim(),
       price,
-      priceLabel: String(entry.priceLabel || (price === null ? 'Prix sur demande' : money(price))),
+      priceLabel: price === null ? 'Prix sur demande' : `${pricePrefix ? `${pricePrefix} ` : ''}${money(price)}`,
       tag: String(entry.tag || 'À découvrir'),
       image: entry.image.trim(),
       desc: String(entry.desc || ''),

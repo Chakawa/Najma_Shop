@@ -1,0 +1,156 @@
+* { box-sizing: border-box; }
+
+#nl-badge-frame { display: none !important; }
+
+body {
+  margin: 0;
+  background: #f7f2ef;
+  color: #342425;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.najma-admin-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(18px, 4vw, 56px);
+  min-height: 126px;
+  padding: 20px clamp(20px, 5vw, 76px);
+  background:
+    radial-gradient(ellipse at 70% 0%, rgba(255, 255, 255, .17), transparent 36%),
+    linear-gradient(112deg, #642a39, #a94053 58%, #c7656b);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(79, 36, 43, .14);
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.admin-brand img {
+  width: 52px;
+  height: 52px;
+  border: 2px solid rgba(255, 255, 255, .75);
+  border-radius: 50%;
+  background: #fff;
+  object-fit: cover;
+}
+
+.admin-brand span {
+  display: grid;
+  gap: 4px;
+}
+
+.admin-brand strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+}
+
+.admin-brand small,
+.admin-welcome > span {
+  color: rgba(255, 255, 255, .78);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.admin-welcome {
+  display: grid;
+  gap: 5px;
+}
+
+.admin-welcome strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(20px, 2.4vw, 29px);
+  font-weight: 500;
+}
+
+.admin-welcome p {
+  margin: 0;
+  color: rgba(255, 255, 255, .84);
+  font-size: 12px;
+}
+
+.admin-store-link {
+  display: inline-flex;
+  width: max-content;
+  justify-self: end;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.admin-store-link:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, .14);
+}
+
+#nc-root {
+  min-height: calc(100vh - 126px);
+}
+
+#nc-root button {
+  border-radius: 10px;
+}
+
+#nc-root input,
+#nc-root select,
+#nc-root textarea {
+  border-radius: 8px;
+}
+
+#nc-root :focus-visible,
+.najma-admin-header a:focus-visible {
+  outline: 3px solid #d88a90;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .najma-admin-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    min-height: 0;
+    padding: 14px 16px;
+  }
+
+  .admin-brand img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .admin-brand strong {
+    font-size: 16px;
+  }
+
+  .admin-welcome {
+    grid-column: 1 / -1;
+    gap: 4px;
+  }
+
+  .admin-welcome strong {
+    font-size: 21px;
+  }
+
+  .admin-welcome p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .admin-store-link {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+}

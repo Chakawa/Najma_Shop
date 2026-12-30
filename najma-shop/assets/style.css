@@ -21,6 +21,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+#nl-badge-frame { display: none !important; }
 body {
   margin: 0;
   padding-bottom: 0;

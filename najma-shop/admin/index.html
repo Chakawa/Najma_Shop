@@ -5,8 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title>Administration | Najma Shop</title>
+    <link rel="stylesheet" href="/admin/admin.css">
   </head>
   <body>
+    <header class="najma-admin-header">
+      <a class="admin-brand" href="/" aria-label="Retour à Najma Shop">
+        <img src="/assets/img/najmashop_logo.png" alt="">
+        <span><strong>Najma Shop</strong><small>ESPACE ADMIN</small></span>
+      </a>
+      <div class="admin-welcome">
+        <span>GESTION DE LA BOUTIQUE</span>
+        <strong>Votre catalogue, simplement.</strong>
+        <p>Ouvrez « Gérer les produits » pour modifier une fiche, ajouter un article ou changer son stock.</p>
+      </div>
+      <a class="admin-store-link" href="/boutique.html">Voir la boutique <span aria-hidden="true">↗</span></a>
+    </header>
+    <div id="nc-root"></div>
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
   </body>

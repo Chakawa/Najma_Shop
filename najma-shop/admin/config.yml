@@ -11,7 +11,7 @@ collections:
     label: "Catalogue produits"
     files:
       - name: "products"
-        label: "Produits"
+        label: "Gérer les produits"
         file: "data/products.json"
         format: "json"
         fields:
@@ -19,8 +19,9 @@ collections:
             name: "products"
             widget: "list"
             label_singular: "Produit"
-            summary: "{{fields.name}} — {{fields.category}}"
-            hint: "Utilisez le bouton + pour ajouter un produit. Décochez En stock pour signaler une rupture; utilisez l’icône Supprimer pour retirer un produit du catalogue."
+            collapsed: true
+            summary: "{{fields.name}} · {{fields.category}} · {{fields.price}} F · en stock : {{fields.available}}"
+            hint: "Chaque ligne correspond à un produit. Ouvrez-la pour modifier ses informations. Les changements publiés seront visibles sur la boutique après le déploiement Netlify."
             fields:
               - label: "Nom du produit"
                 name: "name"
@@ -43,10 +44,11 @@ collections:
                 value_type: "int"
                 min: 0
                 required: false
-              - label: "Texte du prix (facultatif)"
-                name: "priceLabel"
+              - label: "Préfixe du prix (facultatif)"
+                name: "pricePrefix"
                 widget: "string"
                 required: false
+                hint: "Le prix affiché est généré depuis le montant ci-dessus. Ajoutez seulement un préfixe comme « Dès » ou « À partir de »."
               - label: "Étiquette"
                 name: "tag"
                 widget: "string"
